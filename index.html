@@ -679,6 +679,36 @@ body:not([data-route="home"]) .mobile-menu { display: none !important; }
 .step-track { display: grid; }
 .step-panel { grid-area: 1 / 1; visibility: hidden; padding: 4px 2px 6px; }
 .step-panel.is-active { visibility: visible; }
+
+.step-panel {
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 16px 12px 24px;
+}
+
+.step-panel.is-active {
+    visibility: visible;
+    height: auto;
+    min-height: 100%;
+}
+
+.step-panel .cstage {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.step-panel .field {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.step-panel input:not([type="checkbox"]):not([type="radio"]),
+.step-panel textarea {
+    max-width: 100%;
+    box-sizing: border-box;
+}
 .step-panel h2 { font-size: 30px; margin-bottom: 8px; }
 .step-panel h2:focus { outline: none; }
 .lead { color: var(--muted); font-size: 15px; line-height: 1.7; margin-bottom: 24px; }
