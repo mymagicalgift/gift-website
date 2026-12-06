@@ -1567,20 +1567,29 @@ audio { width: 100%; }
         <h1 id="creatorTitle">Create your <span class="gradient-text">magical gift</span></h1>
     </header>
 
-    <nav class="creator-progress" aria-label="Gift steps">
-        <button type="button" class="prog-btn is-current" data-go="0">Occasion</button>
-        <button type="button" class="prog-btn" data-go="1" disabled>Details</button>
-        <button type="button" class="prog-btn" data-go="2" disabled>Cake</button>
-        <button type="button" class="prog-btn" data-go="3" disabled>Gift wrap</button>
-        <button type="button" class="prog-btn" data-go="4" disabled>Theme</button>
-        <button type="button" class="prog-btn" data-go="5" disabled>Welcome</button>
-        <button type="button" class="prog-btn" data-go="6" disabled>Review</button>
-    </nav>
-    <div class="progress-bar" aria-hidden="true"><span></span></div>
-    <p class="step-count" id="stepCount" aria-live="polite">Step 1 of 7</p>
+    
 
-    <form class="creator-form" id="giftForm" novalidate>
-        <div class="step-track">
+<nav class="creator-progress" aria-label="Gift steps">
+    <button type="button" class="prog-btn is-current" data-go="0">Occasion</button>
+    <button type="button" class="prog-btn" data-go="1" disabled>Details</button>
+    <button type="button" class="prog-btn" data-go="2" disabled>Cake</button>
+    <button type="button" class="prog-btn" data-go="3" disabled>Gift wrap</button>
+    <button type="button" class="prog-btn" data-go="4" disabled>Theme</button>
+    <button type="button" class="prog-btn" data-go="5" disabled>Welcome</button>
+    <button type="button" class="prog-btn" data-go="6" disabled>Memories</button>
+    <button type="button" class="prog-btn" data-go="7" disabled>Nine Balloons</button>
+    <button type="button" class="prog-btn" data-go="8" disabled>Little Game</button>
+    <button type="button" class="prog-btn" data-go="9" disabled>Surprise</button>
+    <button type="button" class="prog-btn" data-go="10" disabled>Letter</button>
+    <button type="button" class="prog-btn" data-go="11" disabled>Secret PIN</button>
+    <button type="button" class="prog-btn" data-go="12" disabled>Review</button>
+</nav>
+
+<div class="progress-bar" aria-hidden="true"><span></span></div>
+<p class="step-count" id="stepCount" aria-live="polite">Step 1 of 8</p>
+
+<form class="creator-form" id="giftForm" novalidate>
+    <div class="step-track">
 
             <!-- 1. Occasion -->
             <section class="step-panel is-active" data-step="0" aria-labelledby="hOcc">
@@ -1952,9 +1961,203 @@ audio { width: 100%; }
                     </div>
                 </fieldset>
             </section>
+        
+<!-- 7. Your Favourite Memories -->
+<section class="step-panel" data-step="6" aria-labelledby="hMemories">
+    <div class="cstage">
+        <div class="fx" data-fx-host></div>
+        <div class="welcome-card">
+            <h3>Your Favourite Memories 📸</h3>
+            <p>Save your favourite moments together.</p>
+        </div>
 
-            <!-- 7. Review -->
-            <section class="step-panel" data-step="6" aria-labelledby="hReview">
+        <h2 id="hMemories" tabindex="-1">Your favourite memories</h2>
+        <p class="lead">Upload a special photo and add a little caption.</p>
+
+        <div class="field">
+            <label for="memoryPhoto">Choose your memory photo</label>
+            <input type="file" id="memoryPhoto" name="memoryPhoto" accept="image/*">
+            <div id="memoryPhotoPreview"></div>
+        </div>
+
+        <div class="field">
+            <label for="memoryCaption">Memory caption</label>
+            <textarea id="memoryCaption" name="memoryCaption" maxlength="300" placeholder="Write something special about this memory..."></textarea>
+        </div>
+
+        <label class="check">
+            <input type="checkbox" id="memoryScratch" name="memoryScratch">
+            Reveal this memory with a scratch effect
+        </label>
+    </div>
+</section>
+
+<!-- 8. Nine Balloons -->
+<section class="step-panel" data-step="7" aria-labelledby="hBalloons">
+    <div class="cstage">
+        <div class="fx" data-fx-host></div>
+        <div class="welcome-card">
+            <h3>Nine Little Wishes 🎈</h3>
+            <p>Every balloon has a special wish.</p>
+        </div>
+
+        <h2 id="hBalloons" tabindex="-1">Nine balloons</h2>
+        <p class="lead">Write nine wishes. Each balloon will reveal one wish.</p>
+
+        <div class="field">
+            <label for="wish1">Wish 1</label>
+            <input type="text" id="wish1" name="wish1" maxlength="150" placeholder="Your first wish">
+        </div>
+        <div class="field">
+            <label for="wish2">Wish 2</label>
+            <input type="text" id="wish2" name="wish2" maxlength="150" placeholder="Your second wish">
+        </div>
+        <div class="field">
+            <label for="wish3">Wish 3</label>
+            <input type="text" id="wish3" name="wish3" maxlength="150" placeholder="Your third wish">
+        </div>
+        <div class="field">
+            <label for="wish4">Wish 4</label>
+            <input type="text" id="wish4" name="wish4" maxlength="150" placeholder="Your fourth wish">
+        </div>
+        <div class="field">
+            <label for="wish5">Wish 5</label>
+            <input type="text" id="wish5" name="wish5" maxlength="150" placeholder="Your fifth wish">
+        </div>
+        <div class="field">
+            <label for="wish6">Wish 6</label>
+            <input type="text" id="wish6" name="wish6" maxlength="150" placeholder="Your sixth wish">
+        </div>
+        <div class="field">
+            <label for="wish7">Wish 7</label>
+            <input type="text" id="wish7" name="wish7" maxlength="150" placeholder="Your seventh wish">
+        </div>
+        <div class="field">
+            <label for="wish8">Wish 8</label>
+            <input type="text" id="wish8" name="wish8" maxlength="150" placeholder="Your eighth wish">
+        </div>
+        <div class="field">
+            <label for="wish9">Wish 9</label>
+            <input type="text" id="wish9" name="wish9" maxlength="150" placeholder="Your ninth wish">
+        </div>
+
+        <div id="balloonPreview" class="balloon-preview"></div>
+    </div>
+</section>
+
+<!-- 9. Little Game -->
+<section class="step-panel" data-step="8" aria-labelledby="hGame">
+    <div class="cstage">
+        <div class="fx" data-fx-host></div>
+        <div class="welcome-card">
+            <h3>A Little Game 🎮</h3>
+            <p>A fun little surprise.</p>
+        </div>
+
+        <h2 id="hGame" tabindex="-1">Little game</h2>
+        <p class="lead">Add an optional message for the little game.</p>
+
+        <div class="field">
+            <label for="gameTitle">Game title</label>
+            <input type="text" id="gameTitle" name="gameTitle" maxlength="80" placeholder="Example: Find our memories">
+        </div>
+
+        <div class="field">
+            <label for="gameMessage">Message after the game</label>
+            <textarea id="gameMessage" name="gameMessage" maxlength="300" placeholder="You did it! Here's a little message..."></textarea>
+        </div>
+
+        <label class="check">
+            <input type="checkbox" id="enableGame" name="enableGame">
+            Include this little game in my gift
+        </label>
+    </div>
+</section>
+
+<!-- 10. One Last Surprise -->
+<section class="step-panel" data-step="9" aria-labelledby="hSurprise">
+    <div class="cstage">
+        <div class="fx" data-fx-host></div>
+        <div class="welcome-card">
+            <h3>One Last Surprise 🎁</h3>
+            <p>A hidden surprise waiting to be revealed.</p>
+        </div>
+
+        <h2 id="hSurprise" tabindex="-1">One last surprise</h2>
+        <p class="lead">Write a secret message for the final scratch card.</p>
+
+        <div class="field">
+            <label for="surpriseTitle">Surprise title</label>
+            <input type="text" id="surpriseTitle" name="surpriseTitle" maxlength="80" placeholder="A little surprise for you">
+        </div>
+
+        <div class="field">
+            <label for="surpriseMessage">Hidden surprise message</label>
+            <textarea id="surpriseMessage" name="surpriseMessage" maxlength="500" placeholder="Write your surprise message..."></textarea>
+        </div>
+    </div>
+</section>
+
+<!-- 11. Handwritten Letter -->
+<section class="step-panel" data-step="10" aria-labelledby="hLetter">
+    <div class="cstage">
+        <div class="fx" data-fx-host></div>
+        <div class="welcome-card">
+            <h3>A Letter From Your Heart 💌</h3>
+            <p>Some words deserve a special place.</p>
+        </div>
+
+        <h2 id="hLetter" tabindex="-1">Your handwritten letter</h2>
+        <p class="lead">Write a heartfelt letter.</p>
+
+        <div class="field">
+            <label for="letterTitle">Letter title</label>
+            <input type="text" id="letterTitle" name="letterTitle" maxlength="100" placeholder="A letter for you">
+        </div>
+
+        <div class="field">
+            <label for="letterMessage">Your letter</label>
+            <textarea id="letterMessage" name="letterMessage" maxlength="3000" rows="8" placeholder="Dear..."></textarea>
+        </div>
+
+        <div class="field">
+            <label for="voiceMessage">Optional voice message</label>
+            <input type="file" id="voiceMessage" name="voiceMessage" accept="audio/*">
+        </div>
+
+        <div class="field">
+            <label for="letterMusic">Optional background music</label>
+            <input type="file" id="letterMusic" name="letterMusic" accept="audio/*">
+        </div>
+    </div>
+</section>
+
+<!-- 12. Secret PIN -->
+<section class="step-panel" data-step="11" aria-labelledby="hPin">
+    <div class="cstage">
+        <div class="fx" data-fx-host></div>
+        <div class="welcome-card">
+            <h3>A Little Secret 🔐</h3>
+            <p>Keep your gift private with an optional PIN.</p>
+        </div>
+
+        <h2 id="hPin" tabindex="-1">Secret PIN</h2>
+        <p class="lead">You can leave this section empty if you don't need a PIN.</p>
+
+        <div class="field">
+            <label for="secretPin">Secret PIN (optional)</label>
+            <input type="password" id="secretPin" name="secretPin" inputmode="numeric" maxlength="6" placeholder="Enter a PIN">
+        </div>
+
+        <div class="field">
+            <label for="pinHint">PIN hint (optional)</label>
+            <input type="text" id="pinHint" name="pinHint" maxlength="120" placeholder="Example: Our special date">
+        </div>
+    </div>
+</section>
+
+           <!-- 7. Review -->
+           <section class="step-panel" data-step="12" aria-labelledby="hReview">
                 <div class="cstage stage-review">
                     <div class="fx" data-fx-host></div>
                     <div class="review-card">
@@ -2265,7 +2468,20 @@ audio { width: 100%; }
 
     var STORAGE_KEY = 'mmg-gift-draft';
     var MAX_MESSAGE = 500;
-    var STEP_LABELS = ['Occasion', 'Details', 'Cake', 'Gift wrap', 'Theme', 'Welcome'];
+   var STEP_LABELS = [
+    'Occasion',
+    'Details',
+    'Cake',
+    'Gift wrap',
+    'Theme',
+    'Welcome',
+    'Memories',
+    'Nine Balloons',
+    'Little Game',
+    'Surprise',
+    'Letter',
+    'Secret PIN'
+];
     var OCCASIONS = { birthday: 'Birthday', romantic: 'Romantic', cute: 'Cute', friendship: 'Friendship', anniversary: 'Anniversary' };
     var OCC_ICON = { birthday: '🎂', romantic: '💗', cute: '🧸', friendship: '🤝', anniversary: '💍' };
     var CAKES = { classic: 'Ivory and ruby', heart: 'Rose heart', rose: 'Blossom', chocolate: 'Noir drip', gold: 'Champagne pearl' };
