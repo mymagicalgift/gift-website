@@ -738,6 +738,31 @@ body:not([data-route="home"]) .mobile-menu { display: none !important; }
     perspective: 900px;
     transition: background 0.6s ease;
 }
+
+/* Magical Gift - Full content visibility for new steps */
+.step-panel[data-step="6"] .cstage,
+.step-panel[data-step="7"] .cstage,
+.step-panel[data-step="8"] .cstage,
+.step-panel[data-step="9"] .cstage,
+.step-panel[data-step="10"] .cstage,
+.step-panel[data-step="11"] .cstage {
+    height: auto;
+    min-height: 260px;
+    overflow: visible;
+    display: block;
+    box-sizing: border-box;
+    padding: 24px 18px;
+    position: relative;
+}
+
+.step-panel[data-step="6"] .cstage .fx,
+.step-panel[data-step="7"] .cstage .fx,
+.step-panel[data-step="8"] .cstage .fx,
+.step-panel[data-step="9"] .cstage .fx,
+.step-panel[data-step="10"] .cstage .fx,
+.step-panel[data-step="11"] .cstage .fx {
+    pointer-events: none;
+}
 .cstage > *:not(.fx):not(.stage-caption):not(.candle-row):not(.wrap-floor) { position: relative; z-index: 2; }
 .stage-caption { position: absolute !important; left: 0; right: 0; bottom: 14px; margin: 0; text-align: center; font-size: 13px; color: var(--muted); z-index: 3 !important; }
 
