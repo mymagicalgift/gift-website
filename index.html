@@ -2228,17 +2228,26 @@ audio { width: 100%; }
                 <h2 id="hReview" tabindex="-1">Check your gift</h2>
                 <p class="lead">Go back to any step to change it.</p>
 
-                <dl class="summary card">
-                    <dt>Occasion</dt><dd id="sumOccasion">—</dd>
-                    <dt>For</dt><dd id="sumDetails">—</dd>
-                    <dt>Date of birth</dt><dd id="sumDob">—</dd>
-                    <dt>Cake</dt><dd id="sumCake">—</dd>
-                    <dt>Gift wrap</dt><dd id="sumWrap">—</dd>
-                    <dt>Theme</dt><dd id="sumTheme">—</dd>
-                    <dt>Welcome</dt><dd id="sumWelcome">—</dd>
-                    <dt>Song</dt><dd id="sumSong">None</dd>
-                    <dt>Still to fill in</dt><dd id="sumMissing">Nothing</dd>
-                </dl>
+                
+<dl class="summary card">
+    <dt>Occasion</dt><dd id="sumOccasion">—</dd>
+    <dt>For</dt><dd id="sumDetails">—</dd>
+    <dt>Date of birth</dt><dd id="sumDob">—</dd>
+    <dt>Cake</dt><dd id="sumCake">—</dd>
+    <dt>Gift wrap</dt><dd id="sumWrap">—</dd>
+    <dt>Theme</dt><dd id="sumTheme">—</dd>
+    <dt>Welcome</dt><dd id="sumWelcome">—</dd>
+    <dt>Song</dt><dd id="sumSong">None</dd>
+    <dt>Favourite Memories</dt><dd id="sumMemories">Not added</dd>
+    <dt>Nine Balloons</dt><dd id="sumBalloons">Not added</dd>
+    <dt>Little Game</dt><dd id="sumGame">Not included</dd>
+    <dt>Last Surprise</dt><dd id="sumSurprise">Not added</dd>
+    <dt>Handwritten Letter</dt><dd id="sumLetter">Not added</dd>
+    <dt>Voice Message</dt><dd id="sumVoice">None</dd>
+    <dt>Background Music</dt><dd id="sumMusic">None</dd>
+    <dt>Secret PIN</dt><dd id="sumPin">Not set</dd>
+    <dt>Still to fill in</dt><dd id="sumMissing">Nothing</dd>
+</dl>
 
                 <p class="draft-note" id="draftNote" role="status" hidden></p>
             </section>
@@ -2842,58 +2851,82 @@ audio { width: 100%; }
         document.getElementById('wSub').textContent = val('welcomeSub').trim() || 'A line that sets the mood';
     }
 
-    function renderReview() {
-        function put(id, text) { var el = document.getElementById(id); if (el) { el.textContent = text; } }
-        var recipient = val('recipient').trim();
-        var sender = val('sender').trim();
-        var dob = val('dob');
-        put('rOcc', OCCASIONS[picked('occasion')] || 'Your occasion');
-        put('rTitle', val('title').trim() || 'Your gift title');
-        put('rWelcome', val('welcomeTitle').trim() || 'Your intro line');
-        put('sumOccasion', OCCASIONS[picked('occasion')] || '—');
-        put('sumDetails', (recipient ? 'For ' + recipient : 'For —') + (sender ? ', from ' + sender : ''));
-        if (dob && dob < todayISO()) {
-            var a = computeAge(dob, new Date());
-            put('sumDob', formatDate(dob) + ' · ' + a.years + ' years, ' + a.months + ' months, ' + a.weeks + ' weeks, ' + a.days + ' days');
-        } else {
-            put('sumDob', '—');
-        }
-        put('sumCake', picked('cake') ? CAKES[picked('cake')] + ', ' + (picked('candles') || '0') + ' candles' : '—');
-        put('sumWrap', picked('wrapType') ? WRAPS[picked('wrapType')] + ', ' + (FINISHES[picked('wrapFinish')] || 'no finish chosen') : '—');
-        put('sumTheme', THEMES[picked('theme')] ? THEMES[picked('theme')].name : '—');
-        put('sumWelcome', val('welcomeTitle').trim() ? val('welcomeTitle').trim() + (val('welcomeSub').trim() ? ' · ' + val('welcomeSub').trim() : '') : '—');
-        put('sumSong', songUrl ? songName.textContent : 'None');
-        var missing = [];
-        for (var i = 0; i < STEP_LABELS.length; i++) {
-            if (!stepIsComplete(i)) { missing.push(STEP_LABELS[i]); }
-        }
-        put('sumMissing', missing.length ? missing.join(', ') : 'Nothing');
+   
+
+function renderReview() {
+    function put(id, text) {
+        var el = document.getElementById(id);
+        if (el) el.textContent = text;
     }
 
-   
-function renderAll() {
-    applyTheme();
-    renderOccasion();
-    renderGreeting();
-    renderCake();
-    renderCandles();
-    renderWrap();
-    renderWelcome();
-    renderNewFeatures();
-    renderReview();
-}
-function renderAll() {
-    applyTheme();
-    renderOccasion();
-    renderGreeting();
-    renderCake();
-    renderCandles();
-    renderWrap();
-    renderWelcome();
-    renderNewFeatures();
-    renderReview();
+    function getValue(id) {
+        var el = document.getElementById(id);
+        return el ? (el.value || '').trim() : '';
+    }
+
+    var recipient = val('recipient').trim();
+    var sender = val('sender').trim();
+    var dob = val('dob');
+
+    put('rOcc', OCCASIONS[picked('occasion')] || 'Your occasion');
+    put('rTitle', val('title').trim() || 'Your gift title');
+    put('rWelcome', val('welcomeTitle').trim() || 'Your intro line');
+
+    put('sumOccasion', OCCASIONS[picked('occasion')] || '—');
+    put('sumDetails', (recipient ? 'For ' + recipient : 'For —') + (sender ? ', from ' + sender : ''));
+
+    if (dob && dob < todayISO()) {
+        var a = computeAge(dob, new Date());
+        put('sumDob', formatDate(dob) + ' · ' + a.years + ' years, ' + a.months + ' months, ' + a.weeks + ' weeks, ' + a.days + ' days');
+    } else {
+        put('sumDob', '—');
+    }
+
+    put('sumCake', picked('cake') ? CAKES[picked('cake')] + ', ' + (picked('candles') || '0') + ' candles' : '—');
+    put('sumWrap', picked('wrapType') ? WRAPS[picked('wrapType')] + ', ' + (FINISHES[picked('wrapFinish')] || 'no finish chosen') : '—');
+    put('sumTheme', THEMES[picked('theme')] ? THEMES[picked('theme')].name : '—');
+
+    put('sumWelcome', val('welcomeTitle').trim()
+        ? val('welcomeTitle').trim() + (val('welcomeSub').trim() ? ' · ' + val('welcomeSub').trim() : '')
+        : '—');
+
+    put('sumSong', songUrl ? songName.textContent : 'None');
+
+    // New feature summaries
+    var photo = document.getElementById('memoryPhoto');
+    put('sumMemories', photo && photo.files && photo.files.length
+        ? photo.files.length + ' photo(s) added'
+        : 'Not added');
+
+    var wishes = 0;
+    for (var w = 1; w <= 9; w++) {
+        if (getValue('wish' + w)) wishes++;
+    }
+    put('sumBalloons', wishes ? wishes + ' wishes added' : 'Not added');
+
+    var game = document.getElementById('enableGame');
+    put('sumGame', game && game.checked ? 'Included' : 'Not included');
+
+    put('sumSurprise', getValue('surpriseMessage') ? 'Message added' : 'Not added');
+
+    put('sumLetter', getValue('letterMessage') ? 'Letter added' : 'Not added');
+
+    var voice = document.getElementById('voiceMessage');
+    put('sumVoice', voice && voice.files && voice.files.length ? 'Voice message added' : 'None');
+
+    var music = document.getElementById('letterMusic');
+    put('sumMusic', music && music.files && music.files.length ? 'Music added' : 'None');
+
+    put('sumPin', getValue('secretPin') ? 'PIN set' : 'Not set');
+
+    var missing = [];
+    for (var i = 0; i < STEP_LABELS.length; i++) {
+        if (!stepIsComplete(i)) missing.push(STEP_LABELS[i]);
+    }
+    put('sumMissing', missing.length ? missing.join(', ') : 'Nothing');
 }
 
+    
 /* এখানে নতুন JavaScript কোড Paste করবে */
 
  
