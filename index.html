@@ -1624,6 +1624,7 @@ audio { width: 100%; }
 
     
 
+
 <nav class="creator-progress" aria-label="Gift steps">
     <button type="button" class="prog-btn is-current" data-go="0">Occasion</button>
     <button type="button" class="prog-btn" data-go="1" disabled>Details</button>
@@ -1639,6 +1640,7 @@ audio { width: 100%; }
     <button type="button" class="prog-btn" data-go="11" disabled>Secret PIN</button>
     <button type="button" class="prog-btn" data-go="12" disabled>Review</button>
 </nav>
+
 
 <div class="progress-bar" aria-hidden="true"><span></span></div>
 <p class="step-count" id="stepCount" aria-live="polite">Step 1 of 8</p>
@@ -2525,7 +2527,7 @@ audio { width: 100%; }
 
     var STORAGE_KEY = 'mmg-gift-draft';
     var MAX_MESSAGE = 500;
-   var STEP_LABELS = [
+  var STEP_LABELS = [
     'Occasion',
     'Details',
     'Cake',
