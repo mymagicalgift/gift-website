@@ -2892,32 +2892,69 @@ function renderReview() {
 
     put('sumSong', songUrl ? songName.textContent : 'None');
 
-    // New feature summaries
-    var photo = document.getElementById('memoryPhoto');
-    put('sumMemories', photo && photo.files && photo.files.length
-        ? photo.files.length + ' photo(s) added'
-        : 'Not added');
+   
+    // NEW FEATURE SUMMARIES
 
+    // 1. Favourite Memories
+    var photo = document.getElementById('memoryPhoto');
+    var caption = getValue('memoryCaption');
+    var scratch = document.getElementById('memoryScratch');
+
+    var memorySummary = photo && photo.files && photo.files.length
+        ? '1 photo added'
+        : 'Not added';
+
+    if (caption) memorySummary += ' · Caption added';
+
+    if (scratch && scratch.checked) {
+        memorySummary += ' · Scratch reveal enabled';
+    }
+
+    put('sumMemories', memorySummary);
+
+    // 2. Nine Balloons
     var wishes = 0;
+
     for (var w = 1; w <= 9; w++) {
         if (getValue('wish' + w)) wishes++;
     }
+
     put('sumBalloons', wishes ? wishes + ' wishes added' : 'Not added');
 
+    // 3. Little Game
     var game = document.getElementById('enableGame');
+
     put('sumGame', game && game.checked ? 'Included' : 'Not included');
 
-    put('sumSurprise', getValue('surpriseMessage') ? 'Message added' : 'Not added');
+    // 4. Last Surprise
+    put('sumSurprise', getValue('surpriseMessage')
+        ? 'Message added'
+        : 'Not added');
 
-    put('sumLetter', getValue('letterMessage') ? 'Letter added' : 'Not added');
+    // 5. Handwritten Letter
+    put('sumLetter', getValue('letterMessage')
+        ? 'Letter added'
+        : 'Not added');
 
+    // 6. Voice Message
     var voice = document.getElementById('voiceMessage');
-    put('sumVoice', voice && voice.files && voice.files.length ? 'Voice message added' : 'None');
 
+    put('sumVoice', voice && voice.files && voice.files.length
+        ? 'Voice message added'
+        : 'None');
+
+    // 7. Background Music
     var music = document.getElementById('letterMusic');
-    put('sumMusic', music && music.files && music.files.length ? 'Music added' : 'None');
 
+    put('sumMusic', music && music.files && music.files.length
+        ? 'Music added'
+        : 'None');
+
+    // 8. Secret PIN
     put('sumPin', getValue('secretPin') ? 'PIN set' : 'Not set');
+
+    // 9. PIN Hint
+    put('sumPinHint', getValue('pinHint') ? 'Hint added' : 'No hint');
 
     var missing = [];
     for (var i = 0; i < STEP_LABELS.length; i++) {
