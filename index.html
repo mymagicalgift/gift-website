@@ -2230,45 +2230,25 @@ audio { width: 100%; }
 
                 
 <dl class="summary card">
-    <dt>Occasion</dt>
-    <dd id="sumOccasion">—</dd>
-    <dt>For</dt>
-    <dd id="sumDetails">—</dd>
-    <dt>Date of birth</dt>
-    <dd id="sumDob">—</dd>
-    <dt>Cake</dt>
-    <dd id="sumCake">—</dd>
-    <dt>Gift wrap</dt>
-    <dd id="sumWrap">—</dd>
-    <dt>Theme</dt>
-    <dd id="sumTheme">—</dd>
-    <dt>Welcome</dt>
-    <dd id="sumWelcome">—</dd>
-    <dt>Song</dt>
-    <dd id="sumSong">None</dd>
-    <dt>Favourite Memories</dt>
-    <dd id="sumMemories">Not added</dd>
-    <dt>Nine Balloons</dt>
-    <dd id="sumBalloons">Not added</dd>
-    <dt>Little Game</dt>
-    <dd id="sumGame">Not included</dd>
-    <dt>Last Surprise</dt>
-    <dd id="sumSurprise">Not added</dd>
-    <dt>Handwritten Letter</dt>
-    <dd id="sumLetter">Not added</dd>
-    <dt>Voice Message</dt>
-    <dd id="sumVoice">None</dd>
-    <dt>Background Music</dt>
-    <dd id="sumMusic">None</dd>
-    
-<dt>Secret PIN</dt>
-<dd id="sumPin">Not set</dd>
-<dt>PIN Hint</dt>
-<dd id="sumPinHint">No hint</dd>
-```
-    <dt>Still to fill in</dt>
-    <dd id="sumMissing">Nothing</dd>
+    <dt>Occasion</dt><dd id="sumOccasion">—</dd>
+    <dt>For</dt><dd id="sumDetails">—</dd>
+    <dt>Date of birth</dt><dd id="sumDob">—</dd>
+    <dt>Cake</dt><dd id="sumCake">—</dd>
+    <dt>Gift wrap</dt><dd id="sumWrap">—</dd>
+    <dt>Theme</dt><dd id="sumTheme">—</dd>
+    <dt>Welcome</dt><dd id="sumWelcome">—</dd>
+    <dt>Song</dt><dd id="sumSong">None</dd>
+    <dt>Favourite Memories</dt><dd id="sumMemories">Not added</dd>
+    <dt>Nine Balloons</dt><dd id="sumBalloons">Not added</dd>
+    <dt>Little Game</dt><dd id="sumGame">Not included</dd>
+    <dt>Last Surprise</dt><dd id="sumSurprise">Not added</dd>
+    <dt>Handwritten Letter</dt><dd id="sumLetter">Not added</dd>
+    <dt>Voice Message</dt><dd id="sumVoice">None</dd>
+    <dt>Background Music</dt><dd id="sumMusic">None</dd>
+    <dt>Secret PIN</dt><dd id="sumPin">Not set</dd>
+    <dt>Still to fill in</dt><dd id="sumMissing">Nothing</dd>
 </dl>
+
                 <p class="draft-note" id="draftNote" role="status" hidden></p>
             </section>
 
@@ -2912,69 +2892,32 @@ function renderReview() {
 
     put('sumSong', songUrl ? songName.textContent : 'None');
 
-   
-    // NEW FEATURE SUMMARIES
-
-    // 1. Favourite Memories
+    // New feature summaries
     var photo = document.getElementById('memoryPhoto');
-    var caption = getValue('memoryCaption');
-    var scratch = document.getElementById('memoryScratch');
+    put('sumMemories', photo && photo.files && photo.files.length
+        ? photo.files.length + ' photo(s) added'
+        : 'Not added');
 
-    var memorySummary = photo && photo.files && photo.files.length
-        ? '1 photo added'
-        : 'Not added';
-
-    if (caption) memorySummary += ' · Caption added';
-
-    if (scratch && scratch.checked) {
-        memorySummary += ' · Scratch reveal enabled';
-    }
-
-    put('sumMemories', memorySummary);
-
-    // 2. Nine Balloons
     var wishes = 0;
-
     for (var w = 1; w <= 9; w++) {
         if (getValue('wish' + w)) wishes++;
     }
-
     put('sumBalloons', wishes ? wishes + ' wishes added' : 'Not added');
 
-    // 3. Little Game
     var game = document.getElementById('enableGame');
-
     put('sumGame', game && game.checked ? 'Included' : 'Not included');
 
-    // 4. Last Surprise
-    put('sumSurprise', getValue('surpriseMessage')
-        ? 'Message added'
-        : 'Not added');
+    put('sumSurprise', getValue('surpriseMessage') ? 'Message added' : 'Not added');
 
-    // 5. Handwritten Letter
-    put('sumLetter', getValue('letterMessage')
-        ? 'Letter added'
-        : 'Not added');
+    put('sumLetter', getValue('letterMessage') ? 'Letter added' : 'Not added');
 
-    // 6. Voice Message
     var voice = document.getElementById('voiceMessage');
+    put('sumVoice', voice && voice.files && voice.files.length ? 'Voice message added' : 'None');
 
-    put('sumVoice', voice && voice.files && voice.files.length
-        ? 'Voice message added'
-        : 'None');
-
-    // 7. Background Music
     var music = document.getElementById('letterMusic');
+    put('sumMusic', music && music.files && music.files.length ? 'Music added' : 'None');
 
-    put('sumMusic', music && music.files && music.files.length
-        ? 'Music added'
-        : 'None');
-
-    // 8. Secret PIN
     put('sumPin', getValue('secretPin') ? 'PIN set' : 'Not set');
-
-    // 9. PIN Hint
-    put('sumPinHint', getValue('pinHint') ? 'Hint added' : 'No hint');
 
     var missing = [];
     for (var i = 0; i < STEP_LABELS.length; i++) {
@@ -2990,6 +2933,21 @@ function renderReview() {
 /* =====================================
    MY MAGICAL GIFT - NEW FEATURES
 ===================================== */
+
+/* Initial render: keep the original layout and initialise every preview once.
+   The previous source called renderAll() at startup but did not define it,
+   which stopped the creator script with a ReferenceError. */
+function renderAll() {
+    renderOccasion();
+    renderGreeting();
+    renderCake();
+    renderCandles();
+    renderWrap();
+    applyTheme();
+    renderWelcome();
+    renderReview();
+    renderNewFeatures();
+}
 
 function renderNewFeatures() {
     setupMemoryPhoto();
