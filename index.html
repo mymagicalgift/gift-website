@@ -1396,7 +1396,7 @@ audio { width: 100%; }
         <div class="price-grid">
 
             <article class="price-card featured" data-tilt>
-                <span class="price-tag">Launch offer until 31 December 2027</span>
+                <span class="price-tag">Launch offer until 31 December 2026</span>
                 <div class="price-total">₹30</div>
                 <p>Total per gift during the launch offer.</p>
                 <div class="price-breakdown">
@@ -1533,7 +1533,7 @@ audio { width: 100%; }
 
             <details class="faq-item card">
                 <summary>How much does one gift cost?</summary>
-                <p>Until 31 december 2027, a gift costs ₹29 plus a ₹1 service fee, a total of ₹30. From 1 January 2027, a gift costs ₹49 plus a ₹1 service fee, a total of ₹50. The service fee is always shown before you pay.</p>
+                <p>Until 31 December 2026, a gift costs ₹29 plus a ₹1 service fee, a total of ₹30. From 1 January 2027, a gift costs ₹49 plus a ₹1 service fee, a total of ₹50. The service fee is always shown before you pay.</p>
             </details>
 
             <details class="faq-item card">
@@ -1639,6 +1639,8 @@ audio { width: 100%; }
     <button type="button" class="prog-btn" data-go="10" disabled>Letter</button>
     <button type="button" class="prog-btn" data-go="11" disabled>Secret PIN</button>
     <button type="button" class="prog-btn" data-go="12" disabled>Review</button>
+    <button type="button" class="prog-btn" data-go="13" disabled>Full Preview</button>
+    <button type="button" class="prog-btn" data-go="14" disabled>Save Gift</button>
 </nav>
 
 
@@ -2252,6 +2254,39 @@ audio { width: 100%; }
                 <p class="draft-note" id="draftNote" role="status" hidden></p>
             </section>
 
+            <!-- 14. Full gift preview -->
+            <section class="step-panel" data-step="13" aria-labelledby="hFullPreview">
+                <div class="cstage stage-review">
+                    <div class="fx" data-fx-host></div>
+                    <div class="review-card">
+                        <span class="greeting-occ" id="fullPreviewOcc">Your occasion</span>
+                        <h3 id="fullPreviewTitle">Your gift title</h3>
+                        <p id="fullPreviewWelcome">Your welcome message</p>
+                    </div>
+                </div>
+                <h2 id="hFullPreview" tabindex="-1">Your full gift preview</h2>
+                <p class="lead">Review the message and the special details you added.</p>
+                <div class="summary card" id="fullGiftPreview" aria-live="polite"></div>
+                <p class="hint">This is a preview in your browser. Uploaded photos and audio are temporary and are not included in the saved text draft.</p>
+            </section>
+
+            <!-- 15. Save gift -->
+            <section class="step-panel" data-step="14" aria-labelledby="hSaveGift">
+                <div class="cstage stage-review">
+                    <div class="fx" data-fx-host></div>
+                    <span class="stage-orb" aria-hidden="true">✦</span>
+                    <p class="stage-caption">Your magical gift is ready to save</p>
+                </div>
+                <h2 id="hSaveGift" tabindex="-1">Save your gift draft</h2>
+                <p class="lead">Save your choices on this device or download a text summary.</p>
+                <div class="field">
+                    <button type="button" class="btn btn-primary" id="saveFinalDraft">Save draft on this device</button>
+                    <button type="button" class="btn btn-ghost" id="downloadGiftSummary">Download gift summary</button>
+                </div>
+                <p class="draft-note" id="finalSaveStatus" role="status" aria-live="polite">Your draft has not been saved yet.</p>
+                <p class="hint">This website currently saves text and choices in this browser only. It does not publish a gift link or securely protect it with a PIN. Uploaded files must be selected again after a refresh.</p>
+            </section>
+
         </div>
     </form>
 
@@ -2271,32 +2306,25 @@ audio { width: 100%; }
     <p class="updated">Last updated: 25 November 2026</p>
 
     <h2>Who we are</h2>
-    <p>My Magical Gift is owned by Amit Das. You can contact us through the email address shown in the website footer.</p>
+    <p>My Magical Gift is owned by Amit Das. Contact details will be published here before the service launches.</p>
 
-    <h2>What we collect</h2>
-    <ul>
-        <li>The details you enter to make a gift, such as the title, subtitle, names, important date, message, and any photos or music you upload.</li>
-        <li>Payment details are handled by our payment provider. We receive only the payment status and amount, never your full card or bank details.</li>
-        <li>Basic technical information, such as the page you visited and your device type, so the site works properly.</li>
-    </ul>
+    <h2>What this version stores</h2>
+    <p>This front-end preview does not send gift details to a gift database or payment provider. Text and choices are saved in local storage in the browser on the device you use. The optional PIN is not saved. Uploaded photos and audio are used temporarily for the current page preview and are not included in the saved draft.</p>
 
-    <h2>Why we collect it</h2>
-    <p>We use your information to create and deliver your gift, process your payment, answer your messages, and keep the site safe and working.</p>
+    <h2>Why information is used</h2>
+    <p>The details you enter are used to show your gift preview and let you save a draft in your browser. This version does not create or deliver a public or private gift link and does not process payments.</p>
 
-    <h2>Who we share it with</h2>
-    <p>We share information only with the service providers needed to run the site, such as the hosting provider, the database provider and the payment provider. We do not sell your personal information.</p>
+    <h2>Sharing</h2>
+    <p>This version does not upload or share your gift content with another person. Anyone with access to the same browser profile and device may be able to access locally saved draft details. Do not enter highly sensitive information.</p>
 
-    <h2>Who can see your gift</h2>
-    <p>Your gift is shared only through its private link. If you add a PIN, the PIN is also needed to open it. Please share the link and PIN only with people you choose.</p>
+    <h2>How long local drafts remain</h2>
+    <p>A saved draft remains in that browser until you clear it, clear the browser's site data, or the browser removes it. Uploaded files must be selected again after a refresh.</p>
 
-    <h2>How long we keep it</h2>
-    <p>We keep gift content and payment records for as long as needed to run the service and to meet legal duties. You can ask us to delete your gift by contacting us.</p>
+    <h2>Your choices</h2>
+    <p>You can clear the saved draft using your browser's site-data controls. This front-end preview does not provide an account-based data access or deletion service.</p>
 
-    <h2>Your rights</h2>
-    <p>You can ask to see, correct or delete your personal information. You can also contact us with any question about privacy.</p>
-
-    <h2>Security</h2>
-    <p>We use access controls and secure servers to protect your information. No online service can be perfectly secure, so please keep your PIN and gift link safe.</p>
+    <h2>Security and PIN</h2>
+    <p>The optional PIN field is only a preview feature. It does not protect the page or create secure access control. Do not use a real password or sensitive PIN here. Real PIN protection requires a server-side access check.</p>
 
     <h2>Changes to this policy</h2>
     <p>We may update this policy from time to time. The date at the top of this page shows when it last changed.</p>
@@ -2314,11 +2342,11 @@ audio { width: 100%; }
     <h2>2. Your content</h2>
     <p>You are responsible for everything you upload, including photos, music and messages. Only upload content you have the right to use. Do not upload anything illegal, hateful, abusive or harmful to others.</p>
 
-    <h2>3. Gift links</h2>
-    <p>Each gift has a private link. Share it only with the people you choose. We are not responsible for who receives or forwards a link you share.</p>
+    <h2>3. Gift previews and drafts</h2>
+    <p>This version creates an in-browser preview and a local draft only. It does not publish a gift link, host uploaded media, or provide secure PIN access. Do not treat the preview as a private or password-protected page.</p>
 
     <h2>4. Pricing and payment</h2>
-    <p>During the launch offer, which applies to the first 50 gifts, a gift costs ₹49 plus a ₹1 service fee, a total of ₹50. After that, a gift costs ₹99 plus a ₹1 service fee, a total of ₹100. The total and the fee are shown before you pay. Each new gift needs its own payment.</p>
+    <p>During the launch offer, which applies to the first 50 successful payments, a gift costs ₹29 plus a ₹1 service fee, a total of ₹30. From 1 January 2027, the regular price is ₹49 plus a ₹1 service fee, a total of ₹50. The total and the fee are shown before any payment. This page is currently a front-end preview and does not process payments.</p>
 
     <h2>5. Refunds</h2>
     <p>If a payment goes through but your gift cannot be created because of a problem on our side, contact us. We will either fix the problem or refund your payment.</p>
@@ -2394,7 +2422,7 @@ audio { width: 100%; }
 
             <div class="footer-col">
                 <h3>Contact</h3>
-                <a href="mailto:your-email@example.com">your-email@example.com</a>
+                <span>Contact details coming soon</span>
             </div>
 
             <div class="founder">
@@ -2537,18 +2565,9 @@ audio { width: 100%; }
     var STORAGE_KEY = 'mmg-gift-draft';
     var MAX_MESSAGE = 500;
   var STEP_LABELS = [
-    'Occasion',
-    'Details',
-    'Cake',
-    'Gift wrap',
-    'Theme',
-    'Welcome',
-    'Memories',
-    'Nine Balloons',
-    'Little Game',
-    'Surprise',
-    'Letter',
-    'Secret PIN'
+    'Occasion', 'Details', 'Cake', 'Gift wrap', 'Theme', 'Welcome',
+    'Memories', 'Nine Balloons', 'Little Game', 'Surprise', 'Letter',
+    'Secret PIN', 'Review', 'Full Preview', 'Save Gift'
 ];
     var OCCASIONS = { birthday: 'Birthday', romantic: 'Romantic', cute: 'Cute', friendship: 'Friendship', anniversary: 'Anniversary' };
     var OCC_ICON = { birthday: '🎂', romantic: '💗', cute: '🧸', friendship: '🤝', anniversary: '💍' };
@@ -2611,6 +2630,7 @@ audio { width: 100%; }
     function readState() {
         var data = {};
         form.querySelectorAll('[name]').forEach(function (el) {
+            if (el.name === 'secretPin' || el.type === 'file') { return; }
             if (el.type === 'radio') { if (el.checked) { data[el.name] = el.value; } }
             else if (el.type === 'checkbox') { data[el.name] = el.checked; }
             else { data[el.name] = el.value; }
@@ -2628,7 +2648,7 @@ audio { width: 100%; }
     }
     function applyState(data) {
         form.querySelectorAll('[name]').forEach(function (el) {
-            if (!(el.name in data)) { return; }
+            if (el.type === 'file' || el.name === 'secretPin' || !(el.name in data)) { return; }
             if (el.type === 'radio') { el.checked = el.value === data[el.name]; }
             else if (el.type === 'checkbox') { el.checked = !!data[el.name]; }
             else { el.value = data[el.name]; }
@@ -2958,57 +2978,129 @@ function renderNewFeatures() {
     setupLetterPreview();
 }
 
+function renderFullPreview() {
+    var put = function (id, value) {
+        var el = document.getElementById(id);
+        if (el) el.textContent = value || '';
+    };
+    put('fullPreviewOcc', OCCASIONS[picked('occasion')] || 'Your occasion');
+    put('fullPreviewTitle', val('title').trim() || 'Your gift title');
+    put('fullPreviewWelcome', val('welcomeTitle').trim() || 'A special moment made for you');
+
+    var host = document.getElementById('fullGiftPreview');
+    if (!host) return;
+    host.textContent = '';
+    var rows = [
+        ['For', val('recipient').trim()], ['From', val('sender').trim()],
+        ['Message', val('message').trim()], ['Welcome', val('welcomeTitle').trim()],
+        ['Welcome note', val('welcomeSub').trim()],
+        ['Cake', CAKES[picked('cake')] || ''],
+        ['Candles', picked('candles') || ''],
+        ['Gift wrap', WRAPS[picked('wrapType')] || ''],
+        ['Wrap finish', FINISHES[picked('wrapFinish')] || ''],
+        ['Theme', THEMES[picked('theme')] ? THEMES[picked('theme')].name : ''],
+        ['Favourite memory', val('memoryCaption').trim()],
+        ['Nine wishes', Array.from({length: 9}, function (_, i) { return val('wish' + (i + 1)).trim(); }).filter(Boolean).join(' • ')],
+        ['Little game', isChecked('enableGame') ? (val('gameTitle').trim() || 'Memory match game included') : 'Not included'],
+        ['Surprise', val('surpriseTitle').trim() + (val('surpriseMessage').trim() ? ': ' + val('surpriseMessage').trim() : '')],
+        ['Letter', val('letterTitle').trim() + (val('letterMessage').trim() ? ': ' + val('letterMessage').trim() : '')],
+        ['Voice message', document.getElementById('voiceMessage')?.files?.length ? 'Audio selected for this preview' : 'Not added'],
+        ['Background music', document.getElementById('letterMusic')?.files?.length ? 'Audio selected for this preview' : 'Not added'],
+        ['PIN hint', val('pinHint').trim()]
+    ];
+    rows.forEach(function (row) {
+        if (!row[1]) return;
+        var dt = document.createElement('dt');
+        var dd = document.createElement('dd');
+        dt.textContent = row[0];
+        dd.textContent = row[1];
+        host.appendChild(dt);
+        host.appendChild(dd);
+    });
+    var photoInput = document.getElementById('memoryPhoto');
+    if (photoInput && photoInput.files && photoInput.files[0]) {
+        var photoPreview = document.createElement('div');
+        var photoLabel = document.createElement('dt');
+        var photoValue = document.createElement('dd');
+        photoLabel.textContent = 'Favourite memory photo';
+        var sourceImage = document.querySelector('#memoryPhotoPreview img');
+        if (sourceImage) {
+            var image = document.createElement('img');
+            image.src = sourceImage.src; image.alt = 'Favourite memory preview';
+            image.style.cssText = 'display:block;max-width:100%;max-height:240px;border-radius:16px;margin:12px 0;';
+            photoValue.appendChild(image);
+        } else { photoValue.textContent = 'Photo selected'; }
+        host.appendChild(photoLabel); host.appendChild(photoValue);
+    }
+    if (!host.children.length) host.textContent = 'Add details in the earlier steps to see your preview here.';
+}
+
+function downloadGiftText() {
+    var lines = [
+        'MY MAGICAL GIFT',
+        'For: ' + val('recipient'),
+        'From: ' + val('sender'),
+        'Occasion: ' + (OCCASIONS[picked('occasion')] || ''),
+        'Title: ' + val('title'),
+        'Message: ' + val('message'),
+        'Welcome: ' + val('welcomeTitle'),
+        'Welcome note: ' + val('welcomeSub'),
+        'Memory caption: ' + val('memoryCaption'),
+        'Wishes: ' + Array.from({length: 9}, function (_, i) { return val('wish' + (i + 1)); }).filter(Boolean).join(' | '),
+        'Surprise: ' + val('surpriseMessage'),
+        'Letter: ' + val('letterMessage'),
+        'PIN hint: ' + val('pinHint'),
+        '',
+        'Note: This text summary does not contain uploaded photos or audio files.'
+    ];
+    var blob = new Blob([lines.join('\n')], {type: 'text/plain;charset=utf-8'});
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement('a');
+    link.href = url;
+    link.download = 'my-magical-gift-summary.txt';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+}
+
 /* 1. MEMORY PHOTO PREVIEW */
 
 function setupMemoryPhoto() {
     var input = document.getElementById('memoryPhoto');
     var preview = document.getElementById('memoryPhotoPreview');
-
+    var scratch = document.getElementById('memoryScratch');
     if (!input || !preview || input.dataset.bound) return;
     input.dataset.bound = 'yes';
+    var imageUrl = null;
 
-    input.addEventListener('change', function () {
+    function drawPreview() {
         preview.textContent = '';
-
         var file = input.files && input.files[0];
         if (!file) return;
-
-        if (!file.type.startsWith('image/')) {
+        if (!file.type || !file.type.startsWith('image/')) {
             preview.textContent = 'Please choose an image file.';
             return;
         }
-
+        if (imageUrl) URL.revokeObjectURL(imageUrl);
+        imageUrl = URL.createObjectURL(file);
         var img = document.createElement('img');
-        img.src = URL.createObjectURL(file);
+        img.src = imageUrl;
         img.alt = 'Your favourite memory';
-
-        img.style.cssText =
-            'display:block;width:100%;max-width:320px;' +
-            'max-height:260px;object-fit:cover;margin:16px auto;' +
-            'border-radius:18px;border:2px solid #ed7b9b;' +
-            'box-shadow:0 0 24px rgba(255,100,150,.3);';
-
+        img.style.cssText = 'display:block;width:100%;max-width:320px;max-height:260px;object-fit:cover;margin:16px auto;border-radius:18px;border:2px solid #ed7b9b;box-shadow:0 0 24px rgba(255,100,150,.3);';
         preview.appendChild(img);
-
-        if (document.getElementById('memoryScratch')?.checked) {
+        if (scratch && scratch.checked) {
             var reveal = document.createElement('button');
             reveal.type = 'button';
             reveal.textContent = 'Reveal Memory ✨';
-
-            reveal.style.cssText =
-                'display:block;margin:12px auto;padding:12px 22px;' +
-                'border:0;border-radius:25px;background:#d94f7c;color:white;';
-
+            reveal.style.cssText = 'display:block;margin:12px auto;padding:12px 22px;border:0;border-radius:25px;background:#d94f7c;color:white;';
             img.style.filter = 'blur(12px)';
-
-            reveal.addEventListener('click', function () {
-                img.style.filter = 'none';
-                reveal.remove();
-            });
-
+            reveal.addEventListener('click', function () { img.style.filter = 'none'; reveal.remove(); });
             preview.appendChild(reveal);
         }
-    });
+    }
+    input.addEventListener('change', drawPreview);
+    if (scratch) scratch.addEventListener('change', drawPreview);
 }
 
 /* 2. NINE BALLOONS */
@@ -3031,7 +3123,7 @@ function setupBalloons() {
         balloon.setAttribute('aria-label', 'Reveal wish ' + i);
 
         balloon.style.cssText =
-            'font-size:42px;padding:15px 5px;' +
+            'font-size:42px;padding:15px 5px;transform-origin:center;'
             'border:1px solid rgba(255,150,190,.35);' +
             'border-radius:22px;' +
             'background:linear-gradient(145deg,#541a32,#210914);' +
@@ -3057,6 +3149,8 @@ function setupBalloons() {
 
             this.textContent = '💗';
             this.disabled = true;
+            this.style.transform = 'scale(.72)';
+            this.style.opacity = '.55';
 
             var result = document.createElement('p');
             result.textContent = message;
@@ -3169,37 +3263,64 @@ function setupMemoryGame() {
 function setupSurpriseCard() {
     var preview = document.getElementById('surprisePreview');
     var message = document.getElementById('surpriseMessage');
-
     if (!preview || !message || preview.dataset.bound) return;
     preview.dataset.bound = 'yes';
+    preview.textContent = '';
 
-    var reveal = document.createElement('button');
-    reveal.type = 'button';
-    reveal.textContent = '✨ Scratch / Reveal Your Surprise ✨';
+    var card = document.createElement('div');
+    card.style.cssText = 'position:relative;max-width:360px;height:150px;margin:20px auto;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,#fff0f5,#f4bfd2);box-shadow:0 12px 32px rgba(0,0,0,.18);';
+    var result = document.createElement('div');
+    result.textContent = message.value.trim() || 'You are a beautiful part of my world! 💖';
+    result.style.cssText = 'height:100%;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:#542039;font-weight:700;white-space:pre-wrap;';
+    var canvas = document.createElement('canvas');
+    canvas.width = 720; canvas.height = 300;
+    canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;';
+    card.appendChild(result);
+    card.appendChild(canvas);
+    preview.appendChild(card);
 
-    reveal.style.cssText =
-        'display:block;margin:20px auto;padding:15px 22px;' +
-        'border:1px solid #ed86a9;border-radius:30px;' +
-        'background:linear-gradient(135deg,#70213e,#321020);' +
-        'color:#fff;font-weight:bold;cursor:pointer;';
-
-    var result = document.createElement('p');
-
-    result.style.cssText =
-        'display:none;text-align:center;padding:20px;' +
-        'border-radius:18px;background:rgba(230,100,150,.15);' +
-        'color:#ffe0eb;';
-
-    reveal.addEventListener('click', function () {
-        result.textContent = message.value.trim() ||
-            'You are a beautiful part of my world! 💖';
-
-        result.style.display = 'block';
-        reveal.textContent = 'Surprise Revealed 💗';
-    });
-
-    preview.appendChild(reveal);
-    preview.appendChild(result);
+    var ctx = canvas.getContext('2d');
+    var scratched = false;
+    if (ctx) {
+        var grad = ctx.createLinearGradient(0, 0, 720, 300);
+        grad.addColorStop(0, '#b84c78'); grad.addColorStop(.5, '#eaa0bd'); grad.addColorStop(1, '#7e3158');
+        ctx.fillStyle = grad; ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 38px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('Scratch to reveal ✨', 360, 165);
+        ctx.globalCompositeOperation = 'destination-out';
+    }
+    result.style.filter = 'blur(2px)';
+    function revealAll() {
+        if (scratched) return;
+        scratched = true;
+        canvas.remove();
+        result.style.filter = 'none';
+        fallback.hidden = true;
+    }
+    function scratch(e) {
+        if (scratched || !ctx || !e.buttons) return;
+        var r = canvas.getBoundingClientRect();
+        var x = (e.clientX - r.left) * canvas.width / r.width;
+        var y = (e.clientY - r.top) * canvas.height / r.height;
+        ctx.beginPath(); ctx.arc(x, y, 38, 0, Math.PI * 2); ctx.fill();
+        if (Math.random() < .16) {
+            try {
+                var pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+                var clear = 0;
+                for (var i = 3; i < pixels.length; i += 4) if (pixels[i] < 20) clear++;
+                if (clear / (canvas.width * canvas.height) > .42) revealAll();
+            } catch (err) { /* Canvas readback may be unavailable; the fallback button remains. */ }
+        }
+    }
+    if (ctx) {
+        canvas.addEventListener('pointerdown', function (e) { canvas.setPointerCapture(e.pointerId); scratch(e); });
+        canvas.addEventListener('pointermove', scratch);
+    } else { canvas.remove(); }
+    var fallback = document.createElement('button');
+    fallback.type = 'button'; fallback.textContent = 'Reveal surprise';
+    fallback.style.cssText = 'display:block;margin:12px auto;padding:12px 22px;border:0;border-radius:25px;background:#d94f7c;color:white;';
+    fallback.addEventListener('click', revealAll);
+    preview.appendChild(fallback);
 }
 
 /* 5. VOICE AND MUSIC PREVIEW */
@@ -3273,7 +3394,7 @@ function setupLetterPreview() {
         stepCount.textContent = 'Step ' + (current + 1) + ' of ' + panels.length;
         backBtn.hidden = current === 0;
         skipBtn.hidden = current === panels.length - 1;
-        nextBtn.textContent = current === panels.length - 1 ? 'Save my gift draft' : 'Next';
+        nextBtn.textContent = current === panels.length - 1 ? 'Finish' : 'Next';
     }
 
     function showStep(index, direction) {
@@ -3299,6 +3420,7 @@ function setupLetterPreview() {
         current = index;
         updateProgress();
         renderReview();
+        if (index === 13) renderFullPreview();
         saveState();
         var heading = incoming.querySelector('h2');
         if (heading) { heading.focus({ preventScroll: true }); }
@@ -3312,13 +3434,13 @@ function setupLetterPreview() {
         var time = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
         draftNote.textContent = missing.length
             ? 'Draft saved on this device at ' + time + '. Still to fill in: ' + missing.join(', ') + '.'
-            : 'Draft saved on this device at ' + time + '. Every step so far is filled in. Memories, the wishes, the game, the surprise, the letter and the PIN come next.';
+            : 'Draft saved on this device at ' + time + '. Your gift details are saved in this browser.';
         draftNote.hidden = false;
     }
 
     nextBtn.addEventListener('click', function () {
         if (busy) { return; }
-        if (current === panels.length - 1) { saveDraft(); return; }
+        if (current === panels.length - 1) { saveDraft(); var finalStatus = document.getElementById('finalSaveStatus'); if (finalStatus) finalStatus.textContent = 'Draft saved on this device.'; return; }
         if (!validate(current)) { return; }
         delete skipped[current];
         furthest = Math.max(furthest, current + 1);
@@ -3402,6 +3524,16 @@ function setupLetterPreview() {
     syncHidden();
     renderAll();
     updateProgress();
+    if (current === 13) renderFullPreview();
+
+    var saveFinalButton = document.getElementById('saveFinalDraft');
+    if (saveFinalButton) saveFinalButton.addEventListener('click', function () {
+        saveDraft();
+        var status = document.getElementById('finalSaveStatus');
+        if (status) status.textContent = 'Your draft was saved in this browser. Uploaded files are not stored.';
+    });
+    var downloadButton = document.getElementById('downloadGiftSummary');
+    if (downloadButton) downloadButton.addEventListener('click', downloadGiftText);
 
     /* The live counter ticks once a second */
     setInterval(renderAge, 1000);
