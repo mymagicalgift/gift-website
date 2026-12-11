@@ -1750,7 +1750,7 @@ body[data-route="recipient"] .site-footer { display:none !important; }
     <button type="button" class="prog-btn" data-go="4" disabled>Theme</button>
     <button type="button" class="prog-btn" data-go="5" disabled>Welcome</button>
     <button type="button" class="prog-btn" data-go="6" disabled>Memories</button>
-    <button type="button" class="prog-btn" data-go="7" disabled>Nine Balloons</button>
+    <button type="button" class="prog-btn" data-go="7" disabled>Five Balloons</button>
     <button type="button" class="prog-btn" data-go="8" disabled>Little Game</button>
     <button type="button" class="prog-btn" data-go="9" disabled>Surprise</button>
     <button type="button" class="prog-btn" data-go="10" disabled>Letter</button>
@@ -1758,6 +1758,11 @@ body[data-route="recipient"] .site-footer { display:none !important; }
     <button type="button" class="prog-btn" data-go="12" disabled>Review</button>
     <button type="button" class="prog-btn" data-go="13" disabled>Full Preview</button>
     <button type="button" class="prog-btn" data-go="14" disabled>Save Gift</button>
+    <button type="button" class="prog-btn" data-go="15" disabled>Entrance</button>
+    <button type="button" class="prog-btn" data-go="16" disabled>Celebration</button>
+    <button type="button" class="prog-btn" data-go="17" disabled>Recipient View</button>
+    <button type="button" class="prog-btn" data-go="18" disabled>Delivery</button>
+    <button type="button" class="prog-btn" data-go="19" disabled>Payment Setup</button>
 </nav>
 
 
@@ -2394,6 +2399,71 @@ body[data-route="recipient"] .site-footer { display:none !important; }
                 <p class="hint">This website currently saves text and choices in this browser only. It does not publish a gift link or securely protect it with a PIN. Uploaded files must be selected again after a refresh.</p>
             </section>
 
+            <!-- 16. Entrance settings -->
+            <section class="step-panel" data-step="15" aria-labelledby="hEntranceSettings">
+                <div class="cstage stage-review"><div class="fx" data-fx-host></div><span class="stage-orb" aria-hidden="true">🏹</span><p class="stage-caption">Choose how the magical journey begins</p></div>
+                <h2 id="hEntranceSettings" tabindex="-1">Entrance & animation settings</h2>
+                <p class="lead">Choose the opening style. These are saved as preferences for the recipient experience.</p>
+                <fieldset class="group"><legend>Opening sequence</legend>
+                    <label class="pick-label"><input type="radio" name="entranceStyle" value="arrow-tree-gift" checked><span class="pick"><strong>Heart & Arrow → Magical Tree → Gift Box</strong><small>The full magical opening sequence</small></span></label>
+                    <label class="pick-label"><input type="radio" name="entranceStyle" value="tree-gift"><span class="pick"><strong>Magical Tree → Gift Box</strong><small>A shorter enchanted opening</small></span></label>
+                    <label class="pick-label"><input type="radio" name="entranceStyle" value="gift-box"><span class="pick"><strong>Gift Box Opening</strong><small>Start directly with the gift</small></span></label>
+                </fieldset>
+                <div class="field"><label for="animationSpeed">Animation speed</label><select id="animationSpeed" name="animationSpeed"><option value="smooth">Smooth (recommended)</option><option value="slow">Slow & dreamy</option><option value="lively">Lively</option></select></div>
+            </section>
+
+            <!-- 17. Celebration settings -->
+            <section class="step-panel" data-step="16" aria-labelledby="hCelebrationSettings">
+                <div class="cstage stage-review"><div class="fx" data-fx-host></div><span class="stage-orb" aria-hidden="true">🎉</span><p class="stage-caption">Make the celebration feel special</p></div>
+                <h2 id="hCelebrationSettings" tabindex="-1">Celebration effects</h2>
+                <p class="lead">Choose which visual moments should appear in the gift.</p>
+                <div class="field"><label><input type="checkbox" name="showRedCurtain" checked> Show the red curtain transition</label></div>
+                <div class="field"><label><input type="checkbox" name="showConfetti" checked> Show confetti and sparkle effects</label></div>
+                <div class="field"><label><input type="checkbox" name="showCakeCelebration" checked> Show the birthday cake celebration</label></div>
+                <div class="field"><label><input type="checkbox" name="showFiveBalloons" checked> Show all five wish balloons</label></div>
+                <div class="field"><label for="celebrationMessage">Extra celebration line (optional)</label><textarea id="celebrationMessage" name="celebrationMessage" rows="3" maxlength="180" placeholder="A little extra line for the celebration..."></textarea></div>
+            </section>
+
+            <!-- 18. Recipient view settings -->
+            <section class="step-panel" data-step="17" aria-labelledby="hRecipientSettings">
+                <div class="cstage stage-review"><div class="fx" data-fx-host></div><span class="stage-orb" aria-hidden="true">✨</span><p class="stage-caption">Fine-tune the recipient's experience</p></div>
+                <h2 id="hRecipientSettings" tabindex="-1">Recipient experience settings</h2>
+                <p class="lead">These optional details help personalise the final viewing experience.</p>
+                <div class="field"><label for="introStyle">Intro message style</label><select id="introStyle" name="introStyle"><option value="starry">Starry night</option><option value="soft-glow">Soft glowing reveal</option><option value="classic">Simple and elegant</option></select></div>
+                <div class="field"><label for="endingMessage">Final ending message (optional)</label><textarea id="endingMessage" name="endingMessage" rows="3" maxlength="250" placeholder="Write a final line for the end of the gift..."></textarea></div>
+                <div class="field"><label for="signatureText">Your signature (optional)</label><input id="signatureText" name="signatureText" type="text" maxlength="60" placeholder="With love, ..."></div>
+                <p class="hint">Your selected Creator theme will remain the main colour theme.</p>
+            </section>
+
+            <!-- 19. Delivery settings -->
+            <section class="step-panel" data-step="18" aria-labelledby="hDeliverySettings">
+                <div class="cstage stage-review"><div class="fx" data-fx-host></div><span class="stage-orb" aria-hidden="true">💌</span><p class="stage-caption">Prepare how you want to share the gift</p></div>
+                <h2 id="hDeliverySettings" tabindex="-1">Gift delivery settings</h2>
+                <p class="lead">Choose your preferred delivery plan. A shareable link requires the website's server and hosting features to be connected.</p>
+                <fieldset class="group"><legend>Preferred delivery</legend>
+                    <label class="pick-label"><input type="radio" name="deliveryMethod" value="share-link" checked><span class="pick"><strong>Private gift link</strong><small>Prepare a link after online storage is connected</small></span></label>
+                    <label class="pick-label"><input type="radio" name="deliveryMethod" value="download"><span class="pick"><strong>Download / keep a copy</strong><small>Keep a local copy for now</small></span></label>
+                    <label class="pick-label"><input type="radio" name="deliveryMethod" value="show-in-person"><span class="pick"><strong>Show in person</strong><small>Open the gift on your own device</small></span></label>
+                </fieldset>
+                <div class="field"><label><input type="checkbox" name="deliveryReminder" checked> Remind me to test the gift before sharing</label></div>
+                <p class="hint">This current HTML preview does not upload the gift or generate a cross-device link yet.</p>
+            </section>
+
+            <!-- 20. Payment preparation -->
+            <section class="step-panel" data-step="19" aria-labelledby="hPaymentSetup">
+                <div class="cstage stage-review"><div class="fx" data-fx-host></div><span class="stage-orb" aria-hidden="true">💳</span><p class="stage-caption">One final step before launch</p></div>
+                <h2 id="hPaymentSetup" tabindex="-1">Payment setup & final checklist</h2>
+                <p class="lead">Choose a preferred payment gateway for the future checkout integration.</p>
+                <fieldset class="group"><legend>Preferred payment gateway</legend>
+                    <label class="pick-label"><input type="radio" name="paymentGateway" value="razorpay" checked><span class="pick"><strong>Razorpay</strong><small>UPI, cards and supported payment methods (after account integration)</small></span></label>
+                    <label class="pick-label"><input type="radio" name="paymentGateway" value="other"><span class="pick"><strong>Another gateway</strong><small>Connect a supported provider later</small></span></label>
+                </fieldset>
+                <div class="field"><label><input type="checkbox" name="confirmPreview"> I have checked the gift preview</label></div>
+                <div class="field"><label><input type="checkbox" name="confirmContent"> I have checked the names, messages and uploaded media</label></div>
+                <p class="hint">Payment is not active in this HTML file yet. Real payments need a merchant account, server-side order creation and payment verification. Never put a secret API key in front-end HTML.</p>
+                <p class="draft-note" role="status">When payment integration is connected, the secure checkout button will appear here.</p>
+            </section>
+
         </div>
     </form>
 
@@ -2684,8 +2754,9 @@ body[data-route="recipient"] .site-footer { display:none !important; }
     var MAX_MESSAGE = 500;
   var STEP_LABELS = [
     'Occasion', 'Details', 'Cake', 'Gift wrap', 'Theme', 'Welcome',
-    'Memories', 'Nine Balloons', 'Little Game', 'Surprise', 'Letter',
-    'Secret PIN', 'Review', 'Full Preview', 'Save Gift'
+    'Memories', 'Five Balloons', 'Little Game', 'Surprise', 'Letter',
+    'Secret PIN', 'Review', 'Full Preview', 'Save Gift', 'Entrance',
+    'Celebration', 'Recipient View', 'Delivery', 'Payment Setup'
 ];
     var OCCASIONS = { birthday: 'Birthday', romantic: 'Romantic', cute: 'Cute', friendship: 'Friendship', anniversary: 'Anniversary' };
     var OCC_ICON = { birthday: '🎂', romantic: '💗', cute: '🧸', friendship: '🤝', anniversary: '💍' };
@@ -3558,7 +3629,7 @@ function setupLetterPreview() {
 
     nextBtn.addEventListener('click', function () {
         if (busy) { return; }
-        if (current === panels.length - 1) { saveDraft(); var finalStatus = document.getElementById('finalSaveStatus'); if (finalStatus) finalStatus.textContent = 'Draft saved on this device.'; return; }
+        if (current === panels.length - 1) { saveDraft(); var finalStatus = document.getElementById('finalSaveStatus'); if (finalStatus) finalStatus.textContent = 'Draft saved on this device. Payment is not connected yet.'; return; }
         if (!validate(current)) { return; }
         delete skipped[current];
         furthest = Math.max(furthest, current + 1);
