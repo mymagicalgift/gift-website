@@ -3809,5 +3809,45 @@ function setupLetterPreview() {
   if(location.hash===routeHash)activate();
 })();
 </script>
+    
+<!-- My Magical Gift: basic page-view tracking -->
+<script src="./admin/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function () {
+  'use strict';
+
+  try {
+    const config = window.MAGICAL_GIFT_CONFIG;
+
+    if (
+      !config ||
+      !config.SUPABASE_URL ||
+      !config.SUPABASE_PUBLISHABLE_KEY ||
+      !window.supabase
+    ) {
+      console.warn("Visitor tracking configuration is unavailable.");
+      return;
+    }
+
+    const client = window.supabase.createClient(
+      config.SUPABASE_URL,
+      config.SUPABASE_PUBLISHABLE_KEY
+    );
+
+    client.from("visitor_events").insert({
+      event_name: "page_view",
+      page_path: window.location.pathname
+    }).then(function (result) {
+      if (result.error) {
+        console.warn("Visitor tracking was not recorded:", result.error.message);
+      }
+    });
+  } catch (error) {
+    console.warn("Visitor tracking could not start:", error);
+  }
+})();
+</script>
+
 </body>
 </html>
