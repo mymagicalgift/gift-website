@@ -154,7 +154,11 @@
             throw new Error("This account is not authorized as an owner.");
           }
 
-          showMessage("Owner verified successfully! Dashboard setup is next.");
+         showMessage("Owner verified! Opening dashboard...");
+
+setTimeout(() => {
+  window.location.href = "./dashboard.html";
+}, 1000);
 
         } catch (error) {
           showMessage(error.message || "Login failed. Please try again.");
