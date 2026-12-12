@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner Login | My Magical Gift</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./config.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #300b18, #8d183c, #240b20);
+      color: #fff;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 410px;
+      padding: 35px;
+      border: 1px solid #ffffff35;
+      border-radius: 20px;
+      background: #ffffff12;
+      box-shadow: 0 20px 60px #0005;
+    }
+    h1 { text-align: center; margin: 0 0 8px; }
+    .subtitle {
+      text-align: center;
+      color: #f4cbd8;
+      margin-bottom: 28px;
+    }
+    label { display: block; margin: 16px 0 8px; }
+    input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #ffffff55;
+      border-radius: 10px;
+      background: #ffffff15;
+      color: white;
+      font-size: 16px;
+    }
+    input::placeholder { color: #e8cbd5; }
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 22px;
+      border: 0;
+      border-radius: 10px;
+      background: #ffcadb;
+      color: #5a102b;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:disabled { opacity: .6; cursor: wait; }
+    #message {
+      min-height: 24px;
+      margin-top: 16px;
+      text-align: center;
+      line-height: 1.5;
+      color: #ffe0e8;
+    }
+    .footer {
+      text-align: center;
+      margin-top: 25px;
+      font-size: 12px;
+      color: #e9c4d1;
+    }
+  </style>
+</head>
+<body>
+  <main class="login-card">
+    <h1>🎁 My Magical Gift</h1>
+    <p class="subtitle">Owner Administration Login</p>
+
+    <form id="loginForm">
+      <label for="email">Owner Email</label>
+      <input
+        id="email"
+        type="email"
+        placeholder="Enter owner email"
+        autocomplete="username"
+        required
+      >
+
+      <label for="password">Password</label>
+      <input
+        id="password"
+        type="password"
+        placeholder="Enter password"
+        autocomplete="current-password"
+        required
+      >
+
+      <button id="loginButton" type="submit">
+        Secure Owner Login
+      </button>
+    </form>
+
+    <div id="message" role="status" aria-live="polite"></div>
+    <p class="footer">Authorized owner access only</p>
+  </main>
+
+  <script>
+    const message = document.getElementById("message");
+    const form = document.getElementById("loginForm");
+    const button = document.getElementById("loginButton");
+
+    function showMessage(text) {
+      message.textContent = text;
+    }
+
+    if (!window.MAGICAL_GIFT_CONFIG ||
+        !window.MAGICAL_GIFT_CONFIG.SUPABASE_URL ||
+        !window.MAGICAL_GIFT_CONFIG.SUPABASE_PUBLISHABLE_KEY ||
+        !window.supabase) {
+      showMessage("Configuration missing. Please check config.js.");
+      button.disabled = true;
+    } else {
+      const client = window.supabase.createClient(
+        window.MAGICAL_GIFT_CONFIG.SUPABASE_URL,
+        window.MAGICAL_GIFT_CONFIG.SUPABASE_PUBLISHABLE_KEY
+      );
+
+      form.addEventListener("submit", async function(event) {
+        event.preventDefault();
+        button.disabled = true;
+        showMessage("Checking owner access...");
+
+        try {
+          const email = document.getElementById("email").value.trim();
+          const password = document.getElementById("password").value;
+
+          const { data, error } =
+            await client.auth.signInWithPassword({ email, password });
+
+          if (error) throw error;
+
+          const { data: admin, error: adminError } = await client
+            .from("admin_users")
+            .select("user_id")
+            .eq("user_id", data.user.id)
+            .maybeSingle();
+
+          if (adminError) throw adminError;
+
+          if (!admin) {
+            await client.auth.signOut();
+            throw new Error("This account is not authorized as an owner.");
+          }
+
+          showMessage("Owner verified successfully! Dashboard setup is next.");
+
+        } catch (error) {
+          showMessage(error.message || "Login failed. Please try again.");
+        } finally {
+          button.disabled = false;
+        }
+      });
+    }
+  </script>
+</body>
+</html>
