@@ -1213,6 +1213,8 @@ body[data-route="recipient"] .site-footer { display:none !important; }
 @media(max-width:560px) { .recipient-top { padding-top:16px; } .recipient-stage { min-height:calc(100vh - 80px); padding-top:20px; } .recipient-title { font-size:38px; } .recipient-copy { font-size:14px; } .recipient-pin { padding:18px; } }
 @media(prefers-reduced-motion:reduce) { .recipient-app::before,.recipient-gift,.recipient-heart,.recipient-balloon { animation:none !important; } .recipient-transition { animation:none !important; } }
 
+
+.step-panel[data-hidden="true"] { display: none !important; }
 </style>
 </head>
 
@@ -1745,24 +1747,16 @@ body[data-route="recipient"] .site-footer { display:none !important; }
 <nav class="creator-progress" aria-label="Gift steps">
     <button type="button" class="prog-btn is-current" data-go="0">Occasion</button>
     <button type="button" class="prog-btn" data-go="1" disabled>Details</button>
-    <button type="button" class="prog-btn" data-go="2" disabled>Cake</button>
-    <button type="button" class="prog-btn" data-go="3" disabled>Gift wrap</button>
-    <button type="button" class="prog-btn" data-go="4" disabled>Theme</button>
-    <button type="button" class="prog-btn" data-go="5" disabled>Welcome</button>
+    <button type="button" class="prog-btn" data-go="2" disabled>Welcome</button>
+    <button type="button" class="prog-btn" data-go="3" disabled>Cake</button>
+    <button type="button" class="prog-btn" data-go="4" disabled>Gift wrap</button>
+    <button type="button" class="prog-btn" data-go="5" disabled>Theme</button>
     <button type="button" class="prog-btn" data-go="6" disabled>Memories</button>
-    <button type="button" class="prog-btn" data-go="7" disabled>Five Balloons</button>
+    <button type="button" class="prog-btn" data-go="7" disabled>Balloons</button>
     <button type="button" class="prog-btn" data-go="8" disabled>Little Game</button>
     <button type="button" class="prog-btn" data-go="9" disabled>Surprise</button>
-    <button type="button" class="prog-btn" data-go="10" disabled>Letter</button>
-    <button type="button" class="prog-btn" data-go="11" disabled>Secret PIN</button>
-    <button type="button" class="prog-btn" data-go="12" disabled>Review</button>
-    <button type="button" class="prog-btn" data-go="13" disabled>Full Preview</button>
-    <button type="button" class="prog-btn" data-go="14" disabled>Save Gift</button>
-    <button type="button" class="prog-btn" data-go="15" disabled>Entrance</button>
-    <button type="button" class="prog-btn" data-go="16" disabled>Celebration</button>
-    <button type="button" class="prog-btn" data-go="17" disabled>Recipient View</button>
-    <button type="button" class="prog-btn" data-go="18" disabled>Delivery</button>
-    <button type="button" class="prog-btn" data-go="19" disabled>Payment Setup</button>
+    <button type="button" class="prog-btn" data-go="10" disabled>Full Preview</button>
+    <button type="button" class="prog-btn" data-go="11" disabled>Get Link</button>
 </nav>
 
 
@@ -2266,7 +2260,7 @@ body[data-route="recipient"] .site-footer { display:none !important; }
 </section>
 
 <!-- 11. Handwritten Letter -->
-<section class="step-panel" data-step="10" aria-labelledby="hLetter">
+<section class="step-panel" data-step="10" data-hidden="true" aria-labelledby="hLetter">
     <div class="cstage">
         <div class="fx" data-fx-host></div>
         <div class="welcome-card">
@@ -2300,7 +2294,7 @@ body[data-route="recipient"] .site-footer { display:none !important; }
 </section>
 
 <!-- 12. Secret PIN -->
-<section class="step-panel" data-step="11" aria-labelledby="hPin">
+<section class="step-panel" data-step="11" data-hidden="true" aria-labelledby="hPin">
     <div class="cstage">
         <div class="fx" data-fx-host></div>
         <div class="welcome-card">
@@ -2324,7 +2318,7 @@ body[data-route="recipient"] .site-footer { display:none !important; }
 </section>
 
            <!-- 7. Review -->
-           <section class="step-panel" data-step="12" aria-labelledby="hReview">
+           <section class="step-panel" data-step="12" data-hidden="true" aria-labelledby="hReview">
                 <div class="cstage stage-review">
                     <div class="fx" data-fx-host></div>
                     <div class="review-card">
@@ -2400,7 +2394,7 @@ body[data-route="recipient"] .site-footer { display:none !important; }
             </section>
 
             <!-- 16. Entrance settings -->
-            <section class="step-panel" data-step="15" aria-labelledby="hEntranceSettings">
+            <section class="step-panel" data-step="15" data-hidden="true" aria-labelledby="hEntranceSettings">
                 <div class="cstage stage-review"><div class="fx" data-fx-host></div><span class="stage-orb" aria-hidden="true">🏹</span><p class="stage-caption">Choose how the magical journey begins</p></div>
                 <h2 id="hEntranceSettings" tabindex="-1">Entrance & animation settings</h2>
                 <p class="lead">Choose the opening style. These are saved as preferences for the recipient experience.</p>
@@ -2413,7 +2407,7 @@ body[data-route="recipient"] .site-footer { display:none !important; }
             </section>
 
             <!-- 17. Celebration settings -->
-            <section class="step-panel" data-step="16" aria-labelledby="hCelebrationSettings">
+            <section class="step-panel" data-step="16" data-hidden="true" aria-labelledby="hCelebrationSettings">
                 <div class="cstage stage-review"><div class="fx" data-fx-host></div><span class="stage-orb" aria-hidden="true">🎉</span><p class="stage-caption">Make the celebration feel special</p></div>
                 <h2 id="hCelebrationSettings" tabindex="-1">Celebration effects</h2>
                 <p class="lead">Choose which visual moments should appear in the gift.</p>
@@ -2425,7 +2419,7 @@ body[data-route="recipient"] .site-footer { display:none !important; }
             </section>
 
             <!-- 18. Recipient view settings -->
-            <section class="step-panel" data-step="17" aria-labelledby="hRecipientSettings">
+            <section class="step-panel" data-step="17" data-hidden="true" aria-labelledby="hRecipientSettings">
                 <div class="cstage stage-review"><div class="fx" data-fx-host></div><span class="stage-orb" aria-hidden="true">✨</span><p class="stage-caption">Fine-tune the recipient's experience</p></div>
                 <h2 id="hRecipientSettings" tabindex="-1">Recipient experience settings</h2>
                 <p class="lead">These optional details help personalise the final viewing experience.</p>
@@ -2436,7 +2430,7 @@ body[data-route="recipient"] .site-footer { display:none !important; }
             </section>
 
             <!-- 19. Delivery settings -->
-            <section class="step-panel" data-step="18" aria-labelledby="hDeliverySettings">
+            <section class="step-panel" data-step="18" data-hidden="true" aria-labelledby="hDeliverySettings">
                 <div class="cstage stage-review"><div class="fx" data-fx-host></div><span class="stage-orb" aria-hidden="true">💌</span><p class="stage-caption">Prepare how you want to share the gift</p></div>
                 <h2 id="hDeliverySettings" tabindex="-1">Gift delivery settings</h2>
                 <p class="lead">Choose your preferred delivery plan. A shareable link requires the website's server and hosting features to be connected.</p>
@@ -2450,7 +2444,7 @@ body[data-route="recipient"] .site-footer { display:none !important; }
             </section>
 
             <!-- 20. Payment preparation -->
-            <section class="step-panel" data-step="19" aria-labelledby="hPaymentSetup">
+            <section class="step-panel" data-step="19" data-hidden="true" aria-labelledby="hPaymentSetup">
                 <div class="cstage stage-review"><div class="fx" data-fx-host></div><span class="stage-orb" aria-hidden="true">💳</span><p class="stage-caption">One final step before launch</p></div>
                 <h2 id="hPaymentSetup" tabindex="-1">Payment setup & final checklist</h2>
                 <p class="lead">Choose a preferred payment gateway for the future checkout integration.</p>
@@ -2750,7 +2744,7 @@ body[data-route="recipient"] .site-footer { display:none !important; }
     var form = document.getElementById('giftForm');
     if (!root || !form) { return; }
 
-    var STORAGE_KEY = 'mmg-gift-draft';
+    var STORAGE_KEY = 'mmg-gift-draft-v2';
     var MAX_MESSAGE = 500;
   var STEP_LABELS = [
     'Occasion', 'Details', 'Cake', 'Gift wrap', 'Theme', 'Welcome',
@@ -2777,7 +2771,8 @@ body[data-route="recipient"] .site-footer { display:none !important; }
     var FX_COUNT = { star: 26, fly: 16, ember: 16, petal: 14, snow: 22 };
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    var panels = Array.prototype.slice.call(form.querySelectorAll('.step-panel'));
+    var STEP_MAP = [0, 1, 5, 2, 3, 4, 6, 7, 8, 9, 13, 14];
+    var panels = STEP_MAP.map(function (n) { return form.querySelector('.step-panel[data-step="' + n + '"]'); });
     var progressButtons = Array.prototype.slice.call(document.querySelectorAll('.prog-btn'));
     var progressBar = document.querySelector('.progress-bar span');
     var stepCount = document.getElementById('stepCount');
@@ -3312,7 +3307,7 @@ function setupBalloons() {
         balloon.setAttribute('aria-label', 'Reveal wish ' + i);
 
         balloon.style.cssText =
-            'font-size:42px;padding:15px 5px;transform-origin:center;'
+            'font-size:42px;padding:15px 5px;transform-origin:center;' +
             'border:1px solid rgba(255,150,190,.35);' +
             'border-radius:22px;' +
             'background:linear-gradient(145deg,#541a32,#210914);' +
@@ -3609,7 +3604,7 @@ function setupLetterPreview() {
         current = index;
         updateProgress();
         renderReview();
-        if (index === 13) renderFullPreview();
+        if (STEP_MAP[index] === 13) renderFullPreview();
         saveState();
         var heading = incoming.querySelector('h2');
         if (heading) { heading.focus({ preventScroll: true }); }
@@ -3630,7 +3625,7 @@ function setupLetterPreview() {
     nextBtn.addEventListener('click', function () {
         if (busy) { return; }
         if (current === panels.length - 1) { saveDraft(); var finalStatus = document.getElementById('finalSaveStatus'); if (finalStatus) finalStatus.textContent = 'Draft saved on this device. Payment is not connected yet.'; return; }
-        if (!validate(current)) { return; }
+        if (!validate(STEP_MAP[current])) { return; }
         delete skipped[current];
         furthest = Math.max(furthest, current + 1);
         showStep(current + 1, 1);
@@ -3713,7 +3708,7 @@ function setupLetterPreview() {
     syncHidden();
     renderAll();
     updateProgress();
-    if (current === 13) renderFullPreview();
+    if (STEP_MAP[current] === 13) renderFullPreview();
 
     var saveFinalButton = document.getElementById('saveFinalDraft');
     if (saveFinalButton) saveFinalButton.addEventListener('click', function () {
