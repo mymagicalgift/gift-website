@@ -1215,6 +1215,11 @@ body[data-route="recipient"] .site-footer { display:none !important; }
 
 
 .step-panel[data-hidden="true"] { display: none !important; }
+
+.hb-frame{position:relative;width:min(560px,100%);margin:26px auto 8px;padding:14px;border-radius:28px;border:2px solid var(--r-gold);background:linear-gradient(145deg,#ffffff26,#ffffff08);box-shadow:0 0 0 8px #ffffff0a,0 28px 70px #000a,0 0 46px color-mix(in srgb,var(--r-pink) 40%,transparent)}
+.hb-ribbon{position:absolute;top:-17px;left:50%;transform:translateX(-50%);padding:6px 20px;border-radius:999px;background:linear-gradient(120deg,#f7dfa6,#d9a95e);color:#3a1a2c;font:700 13px "DM Sans",sans-serif;white-space:nowrap;z-index:2}
+.hb-frame video{display:block;margin:0 auto;width:100%;max-height:60vh;object-fit:contain;border-radius:18px;background:#080713}
+.hb-sparks{margin-top:10px;color:var(--r-gold);letter-spacing:.6em;animation:recipientPulse 2s infinite}
 </style>
 </head>
 
@@ -1755,8 +1760,9 @@ body[data-route="recipient"] .site-footer { display:none !important; }
     <button type="button" class="prog-btn" data-go="7" disabled>Balloons</button>
     <button type="button" class="prog-btn" data-go="8" disabled>Little Game</button>
     <button type="button" class="prog-btn" data-go="9" disabled>Surprise</button>
-    <button type="button" class="prog-btn" data-go="10" disabled>Full Preview</button>
-    <button type="button" class="prog-btn" data-go="11" disabled>Get Link</button>
+    <button type="button" class="prog-btn" data-go="10" disabled>Letter</button>
+    <button type="button" class="prog-btn" data-go="11" disabled>Full Preview</button>
+    <button type="button" class="prog-btn" data-go="12" disabled>Get Link</button>
 </nav>
 
 
@@ -1825,25 +1831,25 @@ body[data-route="recipient"] .site-footer { display:none !important; }
                 <div class="grid-2">
                     <div class="cfield">
                         <label for="recipientName">Recipient's name</label>
-                        <input type="text" id="recipientName" name="recipient" maxlength="40" autocomplete="off">
+                        <input type="text" id="recipientName" name="recipient" maxlength="40" autocomplete="off" value="My Dearest Friend">
                         <p class="field-error" data-for="recipient"></p>
                     </div>
                     <div class="cfield">
                         <label for="senderName">Your name</label>
-                        <input type="text" id="senderName" name="sender" maxlength="40" autocomplete="off">
+                        <input type="text" id="senderName" name="sender" maxlength="40" autocomplete="off" value="Someone Who Loves You">
                         <p class="field-error" data-for="sender"></p>
                     </div>
                 </div>
 
                 <div class="cfield">
                     <label for="giftTitle">Gift title</label>
-                    <input type="text" id="giftTitle" name="title" maxlength="60" placeholder="For example, Happy birthday">
+                    <input type="text" id="giftTitle" name="title" maxlength="60" placeholder="For example, Happy birthday" value="Happy Birthday, My Favourite Person">
                     <p class="field-error" data-for="title"></p>
                 </div>
 
                 <div class="cfield">
                     <label for="giftMessage">Personal message</label>
-                    <textarea id="giftMessage" name="message" maxlength="500" rows="5" placeholder="Write the words you would say if you were standing right there."></textarea>
+                    <textarea id="giftMessage" name="message" maxlength="500" rows="5" placeholder="Write the words you would say if you were standing right there.">On this special day, I just want you to know how much you matter. Your smile makes every ordinary day brighter, and the world is a little more beautiful with you in it.</textarea>
                     <div class="field-foot">
                         <p class="field-error" data-for="message"></p>
                         <span class="chint" id="msgCount">0 / 500</span>
@@ -2113,13 +2119,13 @@ body[data-route="recipient"] .site-footer { display:none !important; }
 
                 <div class="cfield">
                     <label for="welcomeTitle">Intro title</label>
-                    <input type="text" id="welcomeTitle" name="welcomeTitle" maxlength="60" placeholder="For example, There is something special I want to tell you">
+                    <input type="text" id="welcomeTitle" name="welcomeTitle" maxlength="60" placeholder="For example, There is something special I want to tell you" value="There is something special I want to tell you">
                     <p class="field-error" data-for="welcomeTitle"></p>
                 </div>
 
                 <div class="cfield">
                     <label for="welcomeSub">Intro subtitle (optional)</label>
-                    <input type="text" id="welcomeSub" name="welcomeSub" maxlength="100" placeholder="For example, that is why I made this for you">
+                    <input type="text" id="welcomeSub" name="welcomeSub" maxlength="100" placeholder="For example, that is why I made this for you" value="That is why I made this little gift, just for you">
                 </div>
 
                 <fieldset class="group">
@@ -2128,7 +2134,7 @@ body[data-route="recipient"] .site-footer { display:none !important; }
                         <input type="file" id="songFile" accept="audio/*">
                         <span>Choose a song from your device (optional)</span>
                     </label>
-                    <p class="chint">A gentle built-in instrumental plays by default. If you choose your own audio, it replaces the default music. Browsers may ask the recipient to tap once before music starts.</p>
+                    <p class="chint">Your default birthday song plays automatically. If you choose your own audio, it replaces the default music. Browsers may ask the recipient to tap once before music starts.</p>
                     <div class="song-box" id="songBox" hidden>
                         <p class="song-name" id="songName"></p>
                         <audio id="songPlayer" controls preload="metadata"></audio>
@@ -2157,7 +2163,7 @@ body[data-route="recipient"] .site-footer { display:none !important; }
 
         <div class="field">
             <label for="memoryCaption">Memory caption</label>
-            <textarea id="memoryCaption" name="memoryCaption" maxlength="300" placeholder="Write something special about this memory..."></textarea>
+            <textarea id="memoryCaption" name="memoryCaption" maxlength="300" placeholder="Write something special about this memory...">Some moments never fade. This one lives in my heart forever, because you were in it.</textarea>
         </div>
 
         <label class="check">
@@ -2218,12 +2224,12 @@ body[data-route="recipient"] .site-footer { display:none !important; }
 
         <div class="field">
             <label for="gameTitle">Game title</label>
-            <input type="text" id="gameTitle" name="gameTitle" maxlength="80" placeholder="Example: Find our memories">
+            <input type="text" id="gameTitle" name="gameTitle" maxlength="80" placeholder="Example: Find our memories" value="Find Our Memories">
         </div>
 
         <div class="field">
             <label for="gameMessage">Message after the game</label>
-            <textarea id="gameMessage" name="gameMessage" maxlength="300" placeholder="You did it! Here's a little message..."></textarea>
+            <textarea id="gameMessage" name="gameMessage" maxlength="300" placeholder="You did it! Here's a little message...">You found every pair, just like you found your way into my heart. 💖</textarea>
         </div>
 
         <label class="check">
@@ -2248,19 +2254,19 @@ body[data-route="recipient"] .site-footer { display:none !important; }
 
         <div class="field">
             <label for="surpriseTitle">Surprise title</label>
-            <input type="text" id="surpriseTitle" name="surpriseTitle" maxlength="80" placeholder="A little surprise for you">
+            <input type="text" id="surpriseTitle" name="surpriseTitle" maxlength="80" placeholder="A little surprise for you" value="One Last Little Surprise">
         </div>
 
         <div class="field">
             <label for="surpriseMessage">Hidden surprise message</label>
-            <textarea id="surpriseMessage" name="surpriseMessage" maxlength="500" placeholder="Write your surprise message..."></textarea>
+            <textarea id="surpriseMessage" name="surpriseMessage" maxlength="500" placeholder="Write your surprise message...">You are loved far more than you know, and today the whole world is celebrating you. 💖</textarea>
         </div>
     </div>
     <div id="surprisePreview"></div>
 </section>
 
 <!-- 11. Handwritten Letter -->
-<section class="step-panel" data-step="10" data-hidden="true" aria-labelledby="hLetter">
+<section class="step-panel" data-step="10" aria-labelledby="hLetter">
     <div class="cstage">
         <div class="fx" data-fx-host></div>
         <div class="welcome-card">
@@ -2273,12 +2279,20 @@ body[data-route="recipient"] .site-footer { display:none !important; }
 
         <div class="field">
             <label for="letterTitle">Letter title</label>
-            <input type="text" id="letterTitle" name="letterTitle" maxlength="100" placeholder="A letter for you">
+            <input type="text" id="letterTitle" name="letterTitle" maxlength="100" placeholder="A letter for you" value="A Letter From My Heart">
         </div>
 
         <div class="field">
             <label for="letterMessage">Your letter</label>
-            <textarea id="letterMessage" name="letterMessage" maxlength="3000" rows="8" placeholder="Dear..."></textarea>
+            <textarea id="letterMessage" name="letterMessage" maxlength="3000" rows="8" placeholder="Dear...">Dear you,
+
+I hope this finds you smiling. Thank you for every laugh, every quiet moment and every time you made me feel I was not alone.
+
+You may not see it, but you change the world around you just by being yourself. May this year hold everything your heart has been quietly wishing for.
+
+No matter how far life takes us, you will always have a home in my heart.
+
+With all my love,</textarea>
         </div>
 
         <div class="field">
@@ -2312,7 +2326,7 @@ body[data-route="recipient"] .site-footer { display:none !important; }
 
         <div class="field">
             <label for="pinHint">PIN hint (optional)</label>
-            <input type="text" id="pinHint" name="pinHint" maxlength="120" placeholder="Example: Our special date">
+            <input type="text" id="pinHint" name="pinHint" maxlength="120" placeholder="Example: Our special date" value="Our most special day">
         </div>
     </div>
 </section>
@@ -2384,7 +2398,7 @@ body[data-route="recipient"] .site-footer { display:none !important; }
                     <button type="button" class="btn btn-ghost" id="downloadGiftSummary">Download gift summary</button>
                     <button type="button" class="btn btn-primary" id="openRecipientPreview">Open Recipient Experience ✨</button>
                     <div class="field" style="margin-top:18px">
-                        <label for="catBirthdayVideo">Optional final Cat Happy Birthday video</label>
+                        <label for="catBirthdayVideo">Optional: replace the default Happy Birthday video</label>
                         <input type="file" id="catBirthdayVideo" accept="video/*">
                         <p class="hint">Choose the short cat birthday video you want to show just before the ending. You can add it later; it stays temporary in this browser preview.</p>
                     </div>
@@ -2415,7 +2429,7 @@ body[data-route="recipient"] .site-footer { display:none !important; }
                 <div class="field"><label><input type="checkbox" name="showConfetti" checked> Show confetti and sparkle effects</label></div>
                 <div class="field"><label><input type="checkbox" name="showCakeCelebration" checked> Show the birthday cake celebration</label></div>
                 <div class="field"><label><input type="checkbox" name="showFiveBalloons" checked> Show all five wish balloons</label></div>
-                <div class="field"><label for="celebrationMessage">Extra celebration line (optional)</label><textarea id="celebrationMessage" name="celebrationMessage" rows="3" maxlength="180" placeholder="A little extra line for the celebration..."></textarea></div>
+                <div class="field"><label for="celebrationMessage">Extra celebration line (optional)</label><textarea id="celebrationMessage" name="celebrationMessage" rows="3" maxlength="180" placeholder="A little extra line for the celebration...">Make a wish. This year belongs to you. ✨</textarea></div>
             </section>
 
             <!-- 18. Recipient view settings -->
@@ -2424,8 +2438,8 @@ body[data-route="recipient"] .site-footer { display:none !important; }
                 <h2 id="hRecipientSettings" tabindex="-1">Recipient experience settings</h2>
                 <p class="lead">These optional details help personalise the final viewing experience.</p>
                 <div class="field"><label for="introStyle">Intro message style</label><select id="introStyle" name="introStyle"><option value="starry">Starry night</option><option value="soft-glow">Soft glowing reveal</option><option value="classic">Simple and elegant</option></select></div>
-                <div class="field"><label for="endingMessage">Final ending message (optional)</label><textarea id="endingMessage" name="endingMessage" rows="3" maxlength="250" placeholder="Write a final line for the end of the gift..."></textarea></div>
-                <div class="field"><label for="signatureText">Your signature (optional)</label><input id="signatureText" name="signatureText" type="text" maxlength="60" placeholder="With love, ..."></div>
+                <div class="field"><label for="endingMessage">Final ending message (optional)</label><textarea id="endingMessage" name="endingMessage" rows="3" maxlength="250" placeholder="Write a final line for the end of the gift...">Thank you for being exactly who you are. Never stop shining.</textarea></div>
+                <div class="field"><label for="signatureText">Your signature (optional)</label><input id="signatureText" name="signatureText" type="text" maxlength="60" placeholder="With love, ..." value="With all my love,"></div>
                 <p class="hint">Your selected Creator theme will remain the main colour theme.</p>
             </section>
 
@@ -2744,7 +2758,7 @@ body[data-route="recipient"] .site-footer { display:none !important; }
     var form = document.getElementById('giftForm');
     if (!root || !form) { return; }
 
-    var STORAGE_KEY = 'mmg-gift-draft-v2';
+    var STORAGE_KEY = 'mmg-gift-draft-v3';
     var MAX_MESSAGE = 500;
   var STEP_LABELS = [
     'Occasion', 'Details', 'Cake', 'Gift wrap', 'Theme', 'Welcome',
@@ -2771,7 +2785,7 @@ body[data-route="recipient"] .site-footer { display:none !important; }
     var FX_COUNT = { star: 26, fly: 16, ember: 16, petal: 14, snow: 22 };
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    var STEP_MAP = [0, 1, 5, 2, 3, 4, 6, 7, 8, 9, 13, 14];
+    var STEP_MAP = [0, 1, 5, 2, 3, 4, 6, 7, 8, 9, 10, 13, 14];
     var panels = STEP_MAP.map(function (n) { return form.querySelector('.step-panel[data-step="' + n + '"]'); });
     var progressButtons = Array.prototype.slice.call(document.querySelectorAll('.prog-btn'));
     var progressBar = document.querySelector('.progress-bar span');
@@ -3740,7 +3754,7 @@ function setupLetterPreview() {
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];});}
   function applyTheme(){var app=document.getElementById('recipientApp');if(app)app.setAttribute('data-theme',data&&data.theme||'rose');}
   function startDefaultMusic(){try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audioCtx=audioCtx||new AC();if(audioCtx.state==='suspended')audioCtx.resume();var notes=[523.25,659.25,783.99,659.25,587.33,698.46,783.99,698.46,523.25,659.25,880,783.99,698.46,659.25,587.33,523.25];noteIndex=0;function playNote(){if(!audioCtx||!musicStarted)return;var now=audioCtx.currentTime,osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=notes[noteIndex%notes.length];gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.045,now+.06);gain.gain.exponentialRampToValueAtTime(.0001,now+.62);osc.connect(gain);gain.connect(audioCtx.destination);osc.start(now);osc.stop(now+.66);noteIndex++;}playNote();musicTimer=window.setInterval(playNote,650);}catch(e){}}
-  function startMusic(){if(musicStarted)return;musicStarted=true;if(data&&data.musicFile){if(!musicUrl)musicUrl=URL.createObjectURL(data.musicFile);music=new Audio(musicUrl);music.loop=true;music.volume=.55;var p=music.play();if(p&&p.catch)p.catch(function(){});}else{startDefaultMusic();}}
+  function startMusic(){if(musicStarted)return;musicStarted=true;if(data&&data.musicFile){if(!musicUrl)musicUrl=URL.createObjectURL(data.musicFile);music=new Audio(musicUrl);music.loop=true;music.volume=.55;var p=music.play();if(p&&p.catch)p.catch(function(){});}else{music=new Audio('default-song.mp3');music.loop=true;music.volume=.55;music.addEventListener('error',function(){music=null;startDefaultMusic();});var q=music.play();if(q&&q.catch)q.catch(function(){});}}
   function stopMusic(){if(music){music.pause();music=null;}if(musicTimer){clearInterval(musicTimer);musicTimer=null;}if(audioCtx){audioCtx.close().catch(function(){});audioCtx=null;}musicStarted=false;}
   function makeScenes(){scenes=['entrance','tree','gift'];if(data.pin)scenes.push('pin');scenes.push('intro','celebration','memories','wishes');if(data.game)scenes.push('game');scenes.push('surprise','letter','catVideo','finish');}
   function progressDraw(){progress.innerHTML='';scenes.forEach(function(_,i){var dot=document.createElement('i');if(i<=scene)dot.className='active';progress.appendChild(dot);});}
@@ -3775,9 +3789,14 @@ function setupLetterPreview() {
     }else if(current==='letter'){
       shell('A letter, just for you',esc(data.letterTitle),'A few words, written just for you.','<div class="recipient-envelope '+(letterOpened?'open':'')+'" data-action="open-letter" role="button" tabindex="0" aria-label="Open the letter"><div class="recipient-seal">♥</div></div>'+(letterOpened?'<div class="recipient-letter">'+esc(data.letter)+'<p style="margin-top:18px;color:#9a6073">With care,<br>'+esc(data.sender)+'</p></div>':'<p class="recipient-note">Tap the envelope to unfold your letter.</p>')+(data.voiceFile?'<div style="margin-top:18px">'+button('▶ Play voice message','voice')+'</div>':''),button('See the final surprise','next'));
     }else if(current==='catVideo'){
-      var video=data.catVideo?'<div class="recipient-video-wrap"><video id="recipientCatVideo" controls playsinline preload="metadata"></video></div>':'<div class="recipient-video-wrap"><div class="recipient-cat-fallback">🐈 🐈‍⬛ 🎂</div><p class="recipient-note">Your Cat Happy Birthday video can be added in Creator → Save Gift.</p></div>';
-      shell('One last little surprise','A birthday wish from the cats','A tiny video, just to make you smile.',video,button('Go to the ending ✨','next'));
-      if(data.catVideo){if(!videoUrl)videoUrl=URL.createObjectURL(data.catVideo);var v=document.getElementById('recipientCatVideo');if(v){v.src=videoUrl;v.addEventListener('ended',function(){if(scenes[scene]==='catVideo')goNext();},{once:true});var play=v.play();if(play&&play.catch)play.catch(function(){});}}
+      var vsrc=data.catVideo?'':' src="happy-birthday.mp4"';
+      shell('One last little surprise','Happy Birthday, '+esc(data.recipient)+'! 🎂','Turn up the sound. This one is just for you.','<div class="recipient-video-wrap hb-frame"><div class="hb-ribbon">🎈 Happy Birthday 🎈</div><video id="recipientCatVideo" controls playsinline preload="auto"'+vsrc+'></video><div class="hb-sparks">✦ ✧ ✦ ✧ ✦</div></div>',button('Go to the ending ✨','next'));
+      if(music||musicTimer){stopMusic();}
+      var v=document.getElementById('recipientCatVideo');
+      if(v){if(data.catVideo){if(!videoUrl)videoUrl=URL.createObjectURL(data.catVideo);v.src=videoUrl;}
+        v.addEventListener('error',function(){var w=v.parentNode;if(w)w.innerHTML='<div class="recipient-cat-fallback">🎂 🎈 🎉</div><p class="recipient-note">Put happy-birthday.mp4 next to this page, or choose a video in Creator → Get Link.</p>';});
+        v.addEventListener('ended',function(){if(scenes[scene]==='catVideo')goNext();},{once:true});
+        var play=v.play();if(play&&play.catch)play.catch(function(){});}
     }else{
       shell('Made with care','A moment to remember','Thank you for opening this little gift, '+esc(data.recipient)+'.','<div style="font-size:54px;margin:20px">✨ 💗 ✨</div><p class="recipient-copy">A little gift from '+esc(data.sender)+'.</p><p class="recipient-note">This is a local preview. Publishing a personalised shareable gift link will be connected in the next phase.</p>',button('Send Gift','send')+button('Replay the experience','replay')+button('Back to Creator','back',true));
     }
