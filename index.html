@@ -2330,11 +2330,11 @@ Forever yours, with all my love 💖✨</textarea>
             <input type="password" id="secretPin" name="secretPin" inputmode="numeric" maxlength="6" placeholder="Enter a PIN">
         </div>
 
-        <div class="field">
-            <label for="pinHint">PIN hint (optional)</label>
-            <input type="text" id="pinHint" name="pinHint" maxlength="120" placeholder="Example: Our special date" value="The day our story began 💞 (think of our special date)">
-        </div>
-    </div>
+       <div class="field">
+    <label for="secretPinConfirm">Confirm PIN</label>
+    <input type="password" id="secretPinConfirm" name="secretPinConfirm" inputmode="numeric" maxlength="6" placeholder="Enter the PIN again">
+    <p class="field-error" data-for="secretPinConfirm"></p>
+</div>
 </section>
 
            <!-- 7. Review -->
@@ -2791,7 +2791,7 @@ Forever yours, with all my love 💖✨</textarea>
     var FX_COUNT = { star: 26, fly: 16, ember: 16, petal: 14, snow: 22 };
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    var STEP_MAP = [0, 1, 5, 2, 3, 4, 6, 7, 8, 9, 10, 13, 14];
+   var STEP_MAP = [0, 1, 5, 11, 2, 3, 4, 6, 7, 8, 10, 9, 13, 14];
     var panels = STEP_MAP.map(function (n) { return form.querySelector('.step-panel[data-step="' + n + '"]'); });
     var progressButtons = Array.prototype.slice.call(document.querySelectorAll('.prog-btn'));
     var progressBar = document.querySelector('.progress-bar span');
@@ -2895,6 +2895,10 @@ Forever yours, with all my love 💖✨</textarea>
         if (step === 4) {
             list.push({ name: 'theme', message: 'Choose a theme to continue.', failed: !picked('theme') });
         }
+        if (step === 11) {
+    var p1 = val('secretPin'), p2 = val('secretPinConfirm');
+    list.push({ name: 'secretPinConfirm', message: 'The two PIN entries do not match.', failed: !!p1 && p1 !== p2 });
+}
         if (step === 5) {
             list.push({ name: 'welcomeTitle', message: 'Add the first line they will read.', failed: !val('welcomeTitle').trim() });
         }
@@ -3316,10 +3320,10 @@ function setupBalloons() {
     preview.dataset.bound = 'yes';
 
     preview.style.cssText =
-        'display:grid;grid-template-columns:repeat(3,minmax(0,1fr));' +
+        'display:grid;grid-template-columns:repeat(5,minmax(0,1fr));' +
         'gap:16px;margin:24px auto;max-width:440px;';
 
-    for (var i = 1; i <= 9; i++) {
+    for (var i = 1; i <= 5; i++) {
         var balloon = document.createElement('button');
         balloon.type = 'button';
         balloon.textContent = '🎈';
