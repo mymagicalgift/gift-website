@@ -2566,14 +2566,10 @@ Forever yours, with all my love 💖✨</textarea>
 </div>
 
 
-<div class="view recipient-view" data-view="recipient" hidden>
-  <div class="recipient-app" id="recipientApp">
-    <header class="recipient-top">
-      <button type="button" class="recipient-exit" id="recipientBackToCreator">← Back to Creator</button><span class="recipient-brand">✦ My Magical Gift</span>
-      <div class="recipient-progress" id="recipientProgress" aria-label="Gift journey progress"></div>
-    </header>
-    <main class="recipient-stage" id="recipientStage" aria-live="polite"></main>
-  </div>
+<div class="view recipient-view" data-view="recipient" hidden style="position:relative">
+  <a href="#/create-gift" style="position:absolute;top:12px;left:12px;z-index:5;padding:9px 14px;border-radius:99px;background:#00000080;color:#fff;font:700 12px 'DM Sans',sans-serif;text-decoration:none">← Back to Creator</a>
+  <iframe id="recipientFrame" title="Recipient experience" allow="microphone; autoplay; fullscreen"
+    style="display:block;width:100%;height:100vh;border:0;background:#0a0610"></iframe>
 </div>
 
 </main>
