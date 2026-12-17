@@ -3743,7 +3743,6 @@ function setupLetterPreview() {
     setInterval(renderAge, 1000);
 })();
 </script>
-<script>
 /* RECIPIENT JOURNEY — premium themed experience; original Home and Creator remain separate. */
 (function () {
   'use strict';
@@ -3827,6 +3826,35 @@ function setupLetterPreview() {
   var openButton=document.getElementById('openRecipientPreview');if(openButton)openButton.addEventListener('click',function(){if(data&&data.photo)URL.revokeObjectURL(data.photo);stopMusic();data=capture();makeScenes();scene=0;pinEntry='';letterOpened=false;scratchDone=false;matched=[];firstTile=null;music=null;musicUrl='';voice=null;voiceUrl='';videoUrl='';location.hash=routeHash;});
   var backButton=document.getElementById('recipientBackToCreator');if(backButton)backButton.addEventListener('click',function(){location.hash='#/create-gift';});
   if(location.hash===routeHash)activate();
+})();
+</script>
+    <script>
+(function () {
+  var frame = document.getElementById('recipientFrame');
+  var form = document.getElementById('giftForm');
+  var openBtn = document.getElementById('openRecipientPreview');
+  if (!frame || !form) return;
+
+  function v(n) { var el = form.querySelector('[name="' + n + '"]'); return el ? el.value : ''; }
+  function gift() {
+    return {
+      recipient: v('recipient'), sender: v('sender'), title: v('title'),
+      letter: v('letterMessage'), surprise: v('surpriseMessage'),
+      pin: v('secretPin'), pinHint: v('pinHint'),
+      wishes: [1, 2, 3, 4, 5].map(function (i) { return v('wish' + i); })
+    };
+  }
+  function openRecipient() {
+    frame.onload = function () {
+      frame.contentWindow.postMessage({ type: 'mmg-gift', gift: gift() }, '*');
+    };
+    frame.src = 'recipient-experience.html';
+  }
+  function check() { if (location.hash === '#/recipient') openRecipient(); }
+
+  if (openBtn) openBtn.addEventListener('click', function () { location.hash = '#/recipient'; });
+  window.addEventListener('hashchange', check);
+  check();
 })();
 </script>
 </body>
